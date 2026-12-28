@@ -10,11 +10,14 @@
    --------------------------------------------------------- */
 
 const REFRESH_INTERVAL_MS = 60000;
+const PRODUCT_ROTATION_INTERVAL_MS = 5000;
 
-const ROWS_PER_PANEL = 6;
+const ROWS_PER_PANEL = 4;
+
+let currentPage = 0;
+let dashboardProducts = [];
 
 const LOW_STOCK_LIMIT = 10;
-
 const MIN_GOOD_SALES_90D = 30;
 
 
@@ -69,6 +72,7 @@ function escapeHTML(value) {
         return entities[char];
 
     });
+
 }
 
 
@@ -170,9 +174,19 @@ function renderRows(tbodyId, products, columns, emptyMessage) {
         return;
     }
 
+    // Calculate pages separately for each panel
+    const totalPages = Math.ceil(
+        products.length / ROWS_PER_PANEL
+    );
+
+    // Rotate within the available pages
+    const pageIndex = currentPage % totalPages;
+
+    const startIndex = pageIndex * ROWS_PER_PANEL;
+
     const visibleProducts = products.slice(
-        0,
-        ROWS_PER_PANEL
+        startIndex,
+        startIndex + ROWS_PER_PANEL
     );
 
     tbody.innerHTML = visibleProducts.map(product => {
@@ -204,10 +218,8 @@ function renderRows(tbodyId, products, columns, emptyMessage) {
    PANEL 1
    LOW STOCK - AVAILABLE
 
-   Actual positive stock:
-   1 to 10 units
-
-   Show products with sales in the last 90 days.
+   Actual positive stock: 1 to 10 units.
+   Products with sales in the last 90 days.
    --------------------------------------------------------- */
 
 function renderLowStock(products) {
@@ -277,7 +289,6 @@ function renderLowStock(products) {
    PANEL 2
    NEGATIVE STOCK
 
-   Show all active products with negative stored quantity.
    Most negative stock appears first.
    --------------------------------------------------------- */
 
@@ -400,7 +411,6 @@ function renderDeadStock(products) {
 
    Stored quantity = 1000 means zero stock.
    Minimum 30 units sold in last 90 days.
-
    Highest sales appear first.
    --------------------------------------------------------- */
 
@@ -436,8 +446,8 @@ function renderOutOfStock(products) {
         ],
         "No high-sales out-of-stock products found"
     );
-}
 
+}
 
 
 /* ---------------------------------------------------------
@@ -446,6 +456,8 @@ function renderOutOfStock(products) {
 
 function updateDashboard(products) {
 
+    dashboardProducts = products;
+
     renderLowStock(products);
 
     renderNegativeStock(products);
@@ -453,6 +465,29 @@ function updateDashboard(products) {
     renderDeadStock(products);
 
     renderOutOfStock(products);
+
+}
+
+
+/* ---------------------------------------------------------
+   ROTATE PRODUCTS
+   --------------------------------------------------------- */
+
+function rotateProducts() {
+
+    if (!dashboardProducts.length) {
+        return;
+    }
+
+    currentPage++;
+
+    // Refresh all four panels using the next page
+    updateDashboard(dashboardProducts);
+
+    console.log(
+        "Product rotation - Page:",
+        currentPage + 1
+    );
 
 }
 
@@ -571,15 +606,27 @@ async function loadDashboard() {
 
 function initializeDashboard() {
 
+    // Initial API load
     loadDashboard();
 
+    // Refresh OpenCart data every 60 seconds
     setInterval(
         loadDashboard,
         REFRESH_INTERVAL_MS
     );
 
+    // Rotate products every 5 seconds
+    setInterval(
+        rotateProducts,
+        PRODUCT_ROTATION_INTERVAL_MS
+    );
+
 }
 
+
+/* ---------------------------------------------------------
+   START DASHBOARD
+   --------------------------------------------------------- */
 
 if (document.readyState === "loading") {
 
