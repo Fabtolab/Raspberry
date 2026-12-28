@@ -459,3 +459,68 @@ footer {
         padding: 6px 12px;
     }
 }
+/* =========================================
+   FIX: SHOW ALL 6 PRODUCTS IN EVERY PANEL
+========================================= */
+
+.panel {
+    padding: 9px 12px 7px;
+}
+
+.panel-heading {
+    flex-shrink: 0;
+}
+
+.panel h2 {
+    margin-top: 2px;
+    line-height: 1.15;
+}
+
+.panel-description {
+    flex-shrink: 0;
+    margin: 4px 0 5px;
+    line-height: 1.2;
+}
+
+.table-wrap {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 4px 5px;
+    line-height: 1.15;
+}
+
+td {
+    padding: 5px 5px;
+    line-height: 1.2;
+    height: 27px;
+}
+
+/* Extra compact layout for shorter displays */
+@media screen and (max-height: 650px) {
+    .panel {
+        padding: 6px 10px 5px;
+    }
+
+    .panel-description {
+        margin: 3px 0 4px;
+    }
+
+    th {
+        padding: 3px 4px;
+    }
+
+    td {
+        padding: 3px 4px;
+        height: 23px;
+        line-height: 1.1;
+    }
+}
