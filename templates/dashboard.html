@@ -1,11 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Fab.to.Lab Inventory Monitor</title>
+    <title>Fab.to.Lab | Inventory Intelligence Dashboard</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -13,62 +14,251 @@
 
 <body>
 
-<header>
-    <div class="brand">Fab.to.Lab</div>
-    <div>INVENTORY MONITORING SYSTEM</div>
+<header class="topbar">
+
+    <div class="brand-wrap">
+        <div class="brand">FAB.TO.LAB</div>
+        <div class="subtitle">INVENTORY INTELLIGENCE SYSTEM</div>
+    </div>
+
+    <div class="period">
+        SALES ANALYSIS: LAST 90 DAYS
+    </div>
+
+    <div class="live">
+        <span class="live-dot"></span>
+        LIVE DISPLAY
+    </div>
+
 </header>
 
-<main>
 
-    <div class="product-heading">
-        <span id="priority">URGENT</span>
-        <span id="position">PRODUCT 1 OF 10</span>
-    </div>
+<main class="dashboard-grid">
 
-    <h1 id="productName">Loading...</h1>
 
-    <div class="product-details">
+    <!-- PANEL 1: LOW STOCK - AVAILABLE -->
 
-        <div>
-            <span>MODEL</span>
-            <strong id="model">-</strong>
+    <section class="panel panel-critical">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="eyebrow">INVENTORY ALERT</span>
+
+                <h2>LOW STOCK – AVAILABLE</h2>
+            </div>
+
+            <span class="panel-count" id="lowStockCount">--</span>
+
         </div>
 
-        <div>
-            <span>SKU</span>
-            <strong id="sku">-</strong>
+        <p class="panel-description">
+            Products with 1–10 units currently available
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>AVAILABLE STOCK</th>
+                        <th>SOLD / 90D</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lowStockRows">
+
+                    <tr>
+                        <td colspan="3" class="empty">
+                            Loading products...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
         </div>
 
-    </div>
-
-    <section class="stock-section">
-        <span>AVAILABLE STOCK</span>
-        <div id="quantity">0</div>
-        <strong id="stockStatus">LOADING STOCK</strong>
     </section>
 
-    <section class="sales-section">
 
-        <div>
-            <span>UNITS SOLD</span>
-            <strong id="sales">0</strong>
+
+    <!-- PANEL 2: NEGATIVE STOCK -->
+
+    <section class="panel panel-fast">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="eyebrow">STOCK ISSUE</span>
+
+                <h2>NEGATIVE STOCK</h2>
+            </div>
+
+            <span class="panel-count" id="fastCount">--</span>
+
         </div>
 
-        <div>
-            <span>NUMBER OF ORDERS</span>
-            <strong id="orders">0</strong>
+        <p class="panel-description">
+            Products with negative inventory quantities
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>NEGATIVE STOCK</th>
+                        <th>SOLD / 90D</th>
+                    </tr>
+                </thead>
+
+                <tbody id="fastRows">
+
+                    <tr>
+                        <td colspan="3" class="empty">
+                            Loading products...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
         </div>
 
     </section>
+
+
+
+    <!-- PANEL 3: DEAD STOCK -->
+
+    <section class="panel panel-dead">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="eyebrow">INVENTORY UTILIZATION</span>
+
+                <h2>DEAD STOCK</h2>
+            </div>
+
+            <span class="panel-count" id="deadCount">--</span>
+
+        </div>
+
+        <p class="panel-description">
+            Products with available stock but zero sales in 90 days
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>AVAILABLE STOCK</th>
+                        <th>LAST SOLD</th>
+                    </tr>
+                </thead>
+
+                <tbody id="deadRows">
+
+                    <tr>
+                        <td colspan="3" class="empty">
+                            Loading products...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PANEL 4: HIGH SALES - OUT OF STOCK -->
+
+    <section class="panel panel-replenish">
+
+        <div class="panel-heading">
+
+            <div>
+                <span class="eyebrow">PURCHASE PRIORITY</span>
+
+                <h2>HIGH SALES – OUT OF STOCK</h2>
+            </div>
+
+            <span class="panel-count" id="replenishCount">--</span>
+
+        </div>
+
+        <p class="panel-description">
+            Out-of-stock products with 30 or more sales in 90 days
+        </p>
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>PRODUCT</th>
+                        <th>SOLD / 90D</th>
+                        <th>ORDERS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="replenishRows">
+
+                    <tr>
+                        <td colspan="3" class="empty">
+                            Loading products...
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
 
 </main>
 
+
+
+<!-- FOOTER -->
+
 <footer>
-    <span id="lastUpdated">Waiting for data...</span>
-    <span id="countdown">Next product in 15 seconds</span>
+
+    <span id="connectionStatus">
+        Connecting to Fab.to.Lab...
+    </span>
+
+    <span id="lastUpdated">
+        Waiting for first update
+    </span>
+
 </footer>
+
+
+
+<!-- DASHBOARD JAVASCRIPT -->
 
 <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
 
 </body>
+
 </html>

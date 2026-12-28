@@ -11,94 +11,75 @@ from dotenv import load_dotenv
 
 
 BASE_DIR = Path(__file__).resolve().parent
-
 ENV_FILE = BASE_DIR / ".env"
 
 load_dotenv(dotenv_path=ENV_FILE, override=True)
 
 app = Flask(
     __name__,
-    template_folder=str(BASE_DIR / "templates")                                   
+    template_folder=str(BASE_DIR / "templates"),
+    static_folder=str(BASE_DIR / "static")
 )
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+app.jinja_env.auto_reload = True
 
 API_URL = "https://www.fabtolab.com/stock_api/products.php"
 
 
-# --------------------------------------------------
-# LOAD PRODUCTS FROM FAB.TO.LAB API
-# --------------------------------------------------
-
 def load_products():
-
     api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
 
     if not api_key:
         raise RuntimeError(
-            "Fab.to.Lab API key is not configured. "
-            "Check the .env file."
+            "Fab.to.Lab API key is missing. Check your .env file."
         )
+
     request = Request(
-    API_URL,
-    headers={
-        "X-API-Key": api_key,
-        "Accept": "application/json",
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-    }
-)
+        API_URL,
+        headers={
+            "X-API-Key": api_key,
+            "Accept": "application/json",
+            "User-Agent": "FabtoLab-Inventory-Dashboard/1.0"
+        }
+    )
 
     try:
-        with urlopen(request, timeout=30) as response:
-
+        with urlopen(request, timeout=45) as response:
             response_data = response.read().decode("utf-8")
-
             data = json.loads(response_data)
 
     except HTTPError as error:
-
-        if error.code == 401:
+        if error.code in (401, 403):
             raise RuntimeError(
-                "API authentication failed. "
-                "Check whether the key in .env matches products.php."
+                f"API authentication failed ({error.code}). "
+                "Check the API key in .env and products.php."
             )
-
         raise
 
     if not data.get("success"):
         raise RuntimeError(
-            "Fab.to.Lab API returned an unsuccessful response."
+            data.get("error", "OpenCart API returned an unsuccessful response.")
         )
+
+    if not isinstance(data.get("products"), list):
+        raise RuntimeError("API response does not contain a valid products list.")
 
     return data
 
 
-# --------------------------------------------------
-# DASHBOARD
-# --------------------------------------------------
-
 @app.route("/")
 def dashboard():
-
     return render_template("dashboard.html")
 
 
-# --------------------------------------------------
-# PRODUCTS API
-# --------------------------------------------------
-
 @app.route("/api/products")
 def get_products():
-
     try:
-
         data = load_products()
-
         return jsonify(data)
 
     except (HTTPError, URLError, RuntimeError, ValueError) as error:
-
-        app.logger.exception(
-            "Unable to fetch Fab.to.Lab products"
-        )
+        app.logger.exception("Unable to fetch Fab.to.Lab products")
 
         return jsonify({
             "success": False,
@@ -106,25 +87,17 @@ def get_products():
         }), 502
 
 
-# --------------------------------------------------
-# HEALTH CHECK
-# --------------------------------------------------
-
 @app.route("/api/health")
 def health():
-
     return jsonify({
-        "status": "running"
+        "status": "running",
+        "application": "Fab.to.Lab Inventory Dashboard"
     })
 
 
-# --------------------------------------------------
-# API KEY DIAGNOSTIC
-# --------------------------------------------------
-
 @app.route("/api/check-key")
 def check_key():
-    api_key = os.getenv("FABTOLAB_API_KEY", "")
+    api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
 
     return jsonify({
         "env_file_exists": ENV_FILE.exists(),
@@ -132,16 +105,10 @@ def check_key():
         "api_key_length": len(api_key)
     })
 
-# --------------------------------------------------
-# RUN APPLICATION
-# --------------------------------------------------
 
 if __name__ == "__main__":
-
     print("Project folder:", BASE_DIR)
-
     print("Environment file exists:", ENV_FILE.exists())
-
     print(
         "API key status:",
         "FOUND" if os.getenv("FABTOLAB_API_KEY") else "MISSING"
