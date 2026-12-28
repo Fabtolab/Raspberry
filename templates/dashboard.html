@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Fab.to.Lab Inventory Monitor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">FAB.TO.LAB</div>
+    <div>INVENTORY MONITORING SYSTEM</div>
+    <div class="live">● LIVE DISPLAY</div>
+</header>
+
+<main>
+
+    <div class="product-heading">
+        <span id="priority">URGENT</span>
+        <span id="position">PRODUCT 1 OF 10</span>
+    </div>
+
+    <h1 id="productName">Loading...</h1>
+
+    <div class="product-details">
+        <div>
+            <span>MODEL</span>
+            <strong id="model">-</strong>
+        </div>
+
+        <div>
+            <span>SKU</span>
+            <strong id="sku">-</strong>
+        </div>
+    </div>
+
+    <section class="stock-section">
+        <span>UNITS REQUIRED</span>
+        <div id="quantity">0</div>
+        <strong id="stockStatus">PENDING REQUIREMENT</strong>
+    </section>
+
+    <section class="sales-section">
+        <div>
+            <span>UNITS SOLD</span>
+            <strong id="sales">0</strong>
+        </div>
+
+        <div>
+            <span>NUMBER OF ORDERS</span>
+            <strong id="orders">0</strong>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <span id="lastUpdated">Waiting for data...</span>
+    <span id="countdown">Next product in 15 seconds</span>
+</footer>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

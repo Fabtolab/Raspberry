@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #192a43;
+    padding: 24px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 20px;
+}
+
+.brand {
+    font-size: 27px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.live {
+    color: #4ade80;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 25px 35px;
+}
+
+.summary-card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.summary-card span,
+.product-details span,
+.stock-section span,
+.sales-section span {
+    color: #aebbd0;
+}
+
+.summary-card strong {
+    font-size: 35px;
+}
+
+main {
+    flex: 1;
+    margin: 10px 35px 25px;
+    padding: 35px;
+    background: #1e293b;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    text-align: center;
+}
+
+.product-heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+#priority {
+    color: #f87171;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(30px, 4vw, 55px);
+    margin: 20px;
+}
+
+.product-details,
+.sales-section {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.product-details div,
+.sales-section div {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-details strong {
+    font-size: 25px;
+}
+
+.stock-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#quantity {
+    font-size: 100px;
+    color: #f87171;
+    font-weight: bold;
+}
+
+#stockStatus {
+    color: #f87171;
+    font-size: 24px;
+}
+
+.sales-section strong {
+    font-size: 45px;
+}
+
+footer {
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    background: #192a43;
+    color: #aebbd0;
+}
