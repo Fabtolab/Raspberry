@@ -25,7 +25,7 @@ header {
 .brand {
     font-size: 27px;
     font-weight: bold;
-    color: #60a5fa;
+    color: #e9eaeb;
 }
 
 .live {
@@ -133,3 +133,211 @@ footer {
     background: #192a43;
     color: #aebbd0;
 }
+
+/* ==========================================
+   FAB.TO.LAB - FULL SCREEN KIOSK DASHBOARD
+   No scrolling - fit entire screen
+========================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+}
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden !important;
+}
+
+/* HEADER */
+
+header {
+    width: 100%;
+    min-height: 0;
+    padding: clamp(10px, 2vh, 22px) 3vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: nowrap;
+    font-size: clamp(14px, 1.5vw, 24px);
+}
+
+/* MAIN DASHBOARD */
+
+main {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+    padding: 1vh 4vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    gap: 0;
+}
+
+/* PRODUCT HEADING */
+
+.product-heading {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    font-size: clamp(13px, 1.5vw, 22px);
+}
+
+/* PRODUCT NAME */
+
+h1 {
+    width: 100%;
+    max-width: 95%;
+    margin: 1vh auto;
+    font-size: clamp(26px, 4.2vw, 64px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+    flex-shrink: 1;
+}
+
+/* MODEL AND SKU */
+
+.product-details {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(25px, 10vw, 150px);
+    flex-shrink: 0;
+    padding: 1vh 0;
+}
+
+.product-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.product-details span,
+.stock-section > span,
+.sales-section span {
+    font-size: clamp(12px, 1.4vw, 20px);
+}
+
+.product-details strong {
+    font-size: clamp(17px, 2vw, 30px);
+    overflow-wrap: anywhere;
+}
+
+/* AVAILABLE STOCK */
+
+.stock-section {
+    width: min(100%, 850px);
+    flex-shrink: 1;
+    min-height: 0;
+    padding: 1vh 2vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.stock-section > div {
+    font-size: clamp(55px, 13vh, 145px);
+    line-height: 1.05;
+    margin: 1vh 0;
+}
+
+.stock-section strong {
+    font-size: clamp(14px, 1.8vw, 25px);
+}
+
+/* SALES INFORMATION */
+
+.sales-section {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(35px, 12vw, 180px);
+    padding: 1vh 0;
+    flex-shrink: 0;
+}
+
+.sales-section div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sales-section strong {
+    font-size: clamp(25px, 3vw, 45px);
+}
+
+/* FOOTER */
+
+footer {
+    width: 100%;
+    min-height: 0;
+    padding: clamp(8px, 1.5vh, 18px) 3vw;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    font-size: clamp(11px, 1.2vw, 18px);
+}
+
+/* SMALLER DISPLAY HEIGHT */
+
+@media (max-height: 700px) {
+    header {
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    main {
+        padding-top: 2px;
+        padding-bottom: 2px;
+    }
+
+    h1 {
+        margin: 4px auto;
+    }
+
+    .product-details,
+    .sales-section {
+        padding: 4px 0;
+    }
+
+    .stock-section {
+        padding: 3px 0;
+    }
+
+    footer {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+}
+
+/* REMOVE ALL SCROLLBARS */
+
+::-webkit-scrollbar {
+    display: none;
+}
+
