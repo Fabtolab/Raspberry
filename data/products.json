@@ -1,0 +1,35 @@
+[
+  {
+    "product_id": 101,
+    "name": "Raspberry Pi Camera Module",
+    "model": "RPI-CAM-01",
+    "sku": "CAM001",
+    "quantity": 0,
+    "units_sold": 156,
+    "order_count": 82,
+    "status": "OUT OF STOCK",
+    "priority": "URGENT"
+  },
+  {
+    "product_id": 102,
+    "name": "ESP32 Development Board",
+    "model": "ESP32-DEV",
+    "sku": "ESP001",
+    "quantity": 3,
+    "units_sold": 120,
+    "order_count": 95,
+    "status": "LOW STOCK",
+    "priority": "HIGH"
+  },
+  {
+    "product_id": 103,
+    "name": "Arduino Uno R3",
+    "model": "ARD-UNO",
+    "sku": "ARD001",
+    "quantity": 5,
+    "units_sold": 98,
+    "order_count": 71,
+    "status": "LOW STOCK",
+    "priority": "HIGH"
+  }
+]
