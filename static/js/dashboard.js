@@ -8,7 +8,7 @@
 const REFRESH_INTERVAL_MS = 60000;
 const PRODUCT_ROTATION_INTERVAL_MS = 5000;
 
-const ROWS_PER_PANEL = 6;
+const ROWS_PER_PANEL = 3;
 const LOW_STOCK_LIMIT = 10;
 
 let currentPage = 0;
