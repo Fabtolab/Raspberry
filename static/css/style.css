@@ -1,8 +1,7 @@
-
-/* =========================================
-   FAB.TO.LAB INVENTORY INTELLIGENCE SYSTEM
-   FOUR-PANEL RASPBERRY PI DASHBOARD
-========================================= */
+/* =====================================
+   FAB.TO.LAB INVENTORY DASHBOARD
+   BLACK AND WHITE DESIGN
+===================================== */
 
 * {
     box-sizing: border-box;
@@ -18,65 +17,47 @@ body {
 }
 
 body {
-    background: #0b1422;
-    color: #f4f7fb;
+    background: #000;
+    color: #fff;
     font-family: Arial, Helvetica, sans-serif;
     display: flex;
     flex-direction: column;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+/* HEADER */
 
 .topbar {
-    flex: 0 0 76px;
-    min-height: 76px;
-    padding: 10px 26px;
-
-    background: #14243a;
-    border-bottom: 1px solid #2c405b;
+    height: 70px;
+    min-height: 70px;
+    padding: 10px 25px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-}
 
-.brand-wrap {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    background: #000;
+    border-bottom: 1px solid #444;
 }
 
 .brand {
-    color: #66b5ff;
-    font-size: clamp(21px, 2vw, 29px);
+    font-size: clamp(22px, 2vw, 30px);
     font-weight: 800;
-    letter-spacing: 1.5px;
+    letter-spacing: 1px;
+    color: #fff;
 }
 
 .subtitle {
-    margin-top: 4px;
-    color: #aebed1;
+    margin-top: 3px;
     font-size: 10px;
     letter-spacing: 2px;
-}
-
-.period {
-    color: #d5e4f5;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-align: center;
+    color: #aaa;
 }
 
 .live {
-    color: #8af0b0;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1px;
-    white-space: nowrap;
+    color: #fff;
 }
 
 .live-dot {
@@ -84,443 +65,161 @@ body {
     width: 8px;
     height: 8px;
     margin-right: 7px;
-
     border-radius: 50%;
-    background: #43dc82;
-
-    box-shadow: 0 0 10px #43dc82;
+    background: #fff;
 }
 
-/* =========================================
-   MAIN DASHBOARD GRID
-========================================= */
+.live-dot.offline {
+    background: #777;
+}
+
+/* MAIN GRID */
 
 .dashboard-grid {
     flex: 1;
     min-height: 0;
-
-    padding: 14px;
+    padding: 12px;
 
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
-
-    gap: 14px;
+    gap: 12px;
 }
 
-/* =========================================
-   COMMON PANEL DESIGN
-========================================= */
+/* PANELS */
 
 .panel {
     min-width: 0;
     min-height: 0;
+    overflow: hidden;
 
-    padding: 15px 17px 12px;
+    padding: 16px;
 
     display: flex;
     flex-direction: column;
 
-    overflow: hidden;
-
-    background: #16263b;
-
-    border: 1px solid #2b405b;
-    border-radius: 12px;
-
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.18);
-}
-
-/* PANEL IDENTIFICATION COLORS */
-
-.panel-critical {
-    border-top: 4px solid #ef6262;
-}
-
-.panel-fast {
-    border-top: 4px solid #55a7f2;
-}
-
-.panel-dead {
-    border-top: 4px solid #e5ad4d;
-}
-
-.panel-replenish {
-    border-top: 4px solid #49c99a;
-}
-
-/* =========================================
-   PANEL HEADER
-========================================= */
-
-.panel-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 12px;
-}
-
-.eyebrow {
-    display: block;
-
-    color: #91a8c2;
-
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.6px;
+    background: #000;
+    border: 1px solid #555;
+    border-radius: 5px;
 }
 
 .panel h2 {
-    margin-top: 5px;
+    flex-shrink: 0;
+    margin-bottom: 12px;
 
-    color: #ffffff;
-
-    font-size: clamp(14px, 1.35vw, 20px);
+    color: #fff;
+    font-size: clamp(15px, 1.4vw, 21px);
     font-weight: 800;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.6px;
+
+    border-bottom: 1px solid #555;
+    padding-bottom: 10px;
 }
 
-.panel-count {
-    min-width: 38px;
-    height: 34px;
+/* PRODUCT LIST */
 
-    padding: 0 9px;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 8px;
-
-    background: rgba(255, 255, 255, 0.09);
-
-    color: #ffffff;
-
-    font-size: 19px;
-    font-weight: 800;
-}
-
-/* =========================================
-   PANEL DESCRIPTION
-========================================= */
-
-.panel-description {
-    margin: 8px 0 10px;
-
-    color: #aebed1;
-
-    font-size: clamp(10px, 0.85vw, 12px);
-    line-height: 1.4;
-}
-
-/* =========================================
-   TABLE CONTAINER
-========================================= */
-
-.table-wrap {
-    flex: 1;
-    min-height: 0;
-
+.product-list {
+    list-style: none;
     width: 100%;
-
     overflow: hidden;
 }
 
-/* =========================================
-   TABLE
-========================================= */
+.product-list li {
+    min-height: 38px;
+    padding: 10px 5px;
 
-table {
-    width: 100%;
+    color: #fff;
+    font-size: clamp(11px, 1vw, 15px);
+    font-weight: 600;
+    line-height: 1.3;
 
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-thead {
-    background: rgba(255, 255, 255, 0.025);
-}
-
-th {
-    padding: 8px 6px;
-
-    color: #829ab5;
-
-    font-size: 9px;
-    font-weight: 700;
-
-    letter-spacing: 0.8px;
-
-    text-align: left;
-
-    border-bottom: 1px solid #30445e;
-}
-
-td {
-    padding: 9px 6px;
-
-    color: #e8eef6;
-
-    font-size: clamp(10px, 0.9vw, 13px);
-
-    border-bottom: 1px solid rgba(125, 153, 184, 0.15);
-
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
+
+    border-bottom: 1px solid #333;
 }
 
-th:first-child,
-td:first-child {
-    width: 56%;
-    text-align: left;
-}
-
-th:not(:first-child),
-td:not(:first-child) {
-    text-align: right;
-}
-
-tbody tr:last-child td {
+.product-list li:last-child {
     border-bottom: none;
 }
 
-/* =========================================
-   PRODUCT NAME
-========================================= */
-
-td:first-child {
-    color: #f2f6fc;
-    font-weight: 600;
+.product-list li.empty {
+    color: #aaa;
+    font-weight: 400;
+    border-bottom: none;
 }
 
-/* =========================================
-   STOCK STATUS COLORS
-========================================= */
+/* NEGATIVE STOCK */
 
-.stock-critical {
-    color: #ff8585 !important;
-    font-weight: 800;
+.negative-panel {
+    justify-content: flex-start;
 }
 
-.stock-low {
-    color: #ffd078 !important;
-    font-weight: 800;
-}
-
-.good {
-    color: #79e2ae !important;
-    font-weight: 700;
-}
-
-/* =========================================
-   EMPTY TABLE MESSAGE
-========================================= */
-
-.empty {
-    padding: 22px 5px;
-
-    color: #91a8c2;
-
-    text-align: center !important;
-    font-size: 12px;
-}
-
-/* =========================================
-   FOOTER
-========================================= */
-
-footer {
-    flex: 0 0 34px;
-    min-height: 34px;
-
-    padding: 8px 22px;
-
-    background: #14243a;
-
-    border-top: 1px solid #2c405b;
-
-    color: #8fa4bd;
+.negative-count {
+    flex: 1;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: center;
 
-    gap: 15px;
-
-    font-size: 10px;
+    color: #fff;
+    font-size: clamp(55px, 8vw, 110px);
+    font-weight: 800;
+    line-height: 1;
 }
 
-#connectionStatus {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-#lastUpdated {
-    white-space: nowrap;
-}
-
-/* =========================================
-   1366 x 768 DISPLAY
-========================================= */
-
-@media screen and (max-width: 1400px) {
-    .dashboard-grid {
-        padding: 10px;
-        gap: 10px;
-    }
-
-    .panel {
-        padding: 12px;
-    }
-
-    td {
-        padding: 7px 5px;
-    }
-}
-
-/* =========================================
-   SMALLER DISPLAY
-========================================= */
+/* SMALLER SCREENS */
 
 @media screen and (max-width: 900px) {
     .topbar {
         padding: 8px 12px;
-        gap: 10px;
-    }
-
-    .period {
-        font-size: 10px;
-    }
-
-    .subtitle {
-        font-size: 8px;
     }
 
     .dashboard-grid {
         padding: 8px;
         gap: 8px;
+    }
+
+    .panel {
+        padding: 10px;
+    }
+
+    .panel h2 {
+        margin-bottom: 8px;
+        padding-bottom: 7px;
+    }
+
+    .product-list li {
+        min-height: 32px;
+        padding: 7px 3px;
+    }
+}
+
+/* SHORT DISPLAY */
+
+@media screen and (max-height: 650px) {
+    .topbar {
+        height: 55px;
+        min-height: 55px;
+    }
+
+    .dashboard-grid {
+        padding: 7px;
+        gap: 7px;
     }
 
     .panel {
         padding: 9px;
     }
 
-    .panel-description {
-        margin: 5px 0 7px;
+    .panel h2 {
+        margin-bottom: 6px;
+        padding-bottom: 6px;
     }
 
-    td {
-        padding: 6px 3px;
-    }
-
-    footer {
-        padding: 7px 10px;
-    }
-}
-
-/* =========================================
-   LOW HEIGHT DISPLAY
-========================================= */
-
-@media screen and (max-height: 650px) {
-    .topbar {
-        flex-basis: 58px;
-        min-height: 58px;
-    }
-
-    .dashboard-grid {
-        padding: 8px;
-        gap: 8px;
-    }
-
-    .panel {
-        padding: 9px 12px;
-    }
-
-    .panel-description {
-        margin: 4px 0 5px;
-    }
-
-    th {
-        padding: 5px;
-    }
-
-    td {
-        padding: 5px;
-    }
-
-    footer {
-        flex-basis: 28px;
+    .product-list li {
         min-height: 28px;
-        padding: 6px 12px;
-    }
-}
-/* =========================================
-   FIX: SHOW ALL 6 PRODUCTS IN EVERY PANEL
-========================================= */
-
-.panel {
-    padding: 9px 12px 7px;
-}
-
-.panel-heading {
-    flex-shrink: 0;
-}
-
-.panel h2 {
-    margin-top: 2px;
-    line-height: 1.15;
-}
-
-.panel-description {
-    flex-shrink: 0;
-    margin: 4px 0 5px;
-    line-height: 1.2;
-}
-
-.table-wrap {
-    flex: 1;
-    min-height: 0;
-    overflow: hidden;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th {
-    padding: 4px 5px;
-    line-height: 1.15;
-}
-
-td {
-    padding: 5px 5px;
-    line-height: 1.2;
-    height: 27px;
-}
-
-/* Extra compact layout for shorter displays */
-@media screen and (max-height: 650px) {
-    .panel {
-        padding: 6px 10px 5px;
-    }
-
-    .panel-description {
-        margin: 3px 0 4px;
-    }
-
-    th {
-        padding: 3px 4px;
-    }
-
-    td {
-        padding: 3px 4px;
-        height: 23px;
-        line-height: 1.1;
+        padding: 5px 3px;
     }
 }
