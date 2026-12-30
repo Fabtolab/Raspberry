@@ -1,7 +1,7 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   CLEAN FADE ROTATION
+   SMOOTH SLIDE + FADE ROTATION
    EXTRA LARGE KPI NUMBERS
    IMPROVED 0's TO BUY SPACING
 ========================================= */
@@ -44,6 +44,7 @@ body {
 
 /* =========================================
    KPI PANEL
+   SMOOTH SLIDE + FADE TRANSITION
 ========================================= */
 
 .panel {
@@ -70,7 +71,14 @@ body {
     visibility: hidden;
     pointer-events: none;
 
-    transition: opacity 0.5s ease;
+    transform: translateX(45px) scale(0.985);
+
+    transition:
+        opacity 0.8s ease-in-out,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.8s;
+
+    will-change: opacity, transform;
 }
 
 /* ACTIVE PANEL */
@@ -79,6 +87,13 @@ body {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+
+    transform: translateX(0) scale(1);
+
+    transition:
+        opacity 0.8s ease-in-out,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s;
 
     z-index: 2;
 }
@@ -450,6 +465,8 @@ body {
 
     .panel {
         transition: none;
+        transform: none;
+        will-change: auto;
     }
 
     .kpi-value {
