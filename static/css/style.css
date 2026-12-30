@@ -152,15 +152,17 @@ body {
 
 /* SMALL PERCENTAGE BESIDE MAIN NUMBER */
 
+/* LARGER PERCENTAGE BESIDE MAIN NUMBER */
+
 .kpi-percentage {
     display: inline-block;
 
     font-family: Arial Black, Arial, sans-serif;
 
-    font-size: clamp(35px, 5vw, 95px);
+    font-size: clamp(65px, 8vw, 145px);
     font-weight: 1000;
 
-    letter-spacing: 2px;
+    letter-spacing: 3px;
 
     color: #ff0000 !important;
 
@@ -172,7 +174,6 @@ body {
 
     flex: 0 0 auto;
 }
-
 /* USD RATE DOES NOT NEED A PERCENTAGE */
 
 .panel > .kpi-value {
