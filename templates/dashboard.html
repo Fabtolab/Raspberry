@@ -1,21 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <meta http-equiv="Cache-Control"
-          content="no-cache, no-store, must-revalidate">
-
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
     <title>Fab.to.Lab | Inventory Monitoring System</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}?v=20261230-11">
+          href="{{ url_for('static', filename='css/style.css') }}?v=20261230-14">
 </head>
 
 <body>
@@ -23,54 +21,35 @@
     <main class="dashboard">
 
         <!-- NEGATIVES -->
-
         <section class="panel active">
-
             <h2>NEGATIVES</h2>
 
             <div class="kpi-row">
-
                 <div class="kpi-value" id="negative-stock-count">--</div>
-
-                <div class="kpi-percentage"
-                     id="negative-stock-percentage">(--%)</div>
-
+                <div class="kpi-percentage" id="negative-stock-percentage">(--%)</div>
             </div>
-
         </section>
 
-
         <!-- 0's TO BUY -->
-
-        <section class="panel">
-
+        <section class="panel zero-panel">
             <h2>0's TO BUY</h2>
 
             <div class="kpi-row">
-
                 <div class="kpi-value" id="zero-to-buy-count">--</div>
-
-                <div class="kpi-percentage"
-                     id="zero-to-buy-percentage">(--%)</div>
-
+                <div class="kpi-percentage" id="zero-to-buy-percentage">(--%)</div>
             </div>
-
         </section>
 
-
         <!-- TODAY'S USD RATE -->
-
         <section class="panel">
-
             <h2 class="usd-heading">TODAY'S USD RATE</h2>
 
             <div class="kpi-value" id="usd-inr-rate">--</div>
-
         </section>
 
     </main>
 
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=20261230-11"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=20261230-14"></script>
 
 </body>
 </html>

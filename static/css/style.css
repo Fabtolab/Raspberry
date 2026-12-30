@@ -1,9 +1,9 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
+   SMOOTH ROTATION ANIMATION
    EXTRA LARGE KPI NUMBERS
-   EXTRA LARGE PERCENTAGE TEXT
-   BRIGHT RED + ZOOM ANIMATION
+   EXTRA LARGE PERCENTAGES
 ========================================= */
 
 * {
@@ -28,39 +28,67 @@ body {
 /* FULL SCREEN */
 
 .dashboard {
+    position: relative;
     width: 100%;
     height: 100vh;
     height: 100dvh;
     padding: 2px;
     background: #ffffff;
+    overflow: hidden;
 }
 
-/* KPI PANEL */
+/* =========================================
+   KPI PANEL
+========================================= */
 
 .panel {
-    display: none;
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: 2px;
 
+    display: flex;
     flex-direction: column;
+
     justify-content: center;
     align-items: center;
+
+    width: auto;
+    height: auto;
 
     text-align: center;
     padding: 2px;
     gap: 0;
+
     overflow: hidden;
 
     background: #ffffff;
     border: 4px solid #ff2020;
     border-radius: 10px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(45px) scale(0.97);
+
+    transition:
+        opacity 0.75s ease,
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.75s;
 }
+
+/* ACTIVE PANEL */
 
 .panel.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+
+    transform: translateX(0) scale(1);
+
+    z-index: 2;
 }
 
-/* MAIN HEADINGS */
+/* =========================================
+   HEADINGS
+========================================= */
 
 .panel h2 {
     width: 100%;
@@ -103,7 +131,9 @@ body {
     margin-bottom: 15px;
 }
 
-/* NUMBER AND PERCENTAGE ROW */
+/* =========================================
+   KPI NUMBER + PERCENTAGE ROW
+========================================= */
 
 .kpi-row {
     width: 100%;
@@ -120,7 +150,9 @@ body {
     overflow: visible;
 }
 
-/* MAIN KPI NUMBERS */
+/* =========================================
+   MAIN KPI NUMBERS
+========================================= */
 
 .kpi-value {
     width: auto;
@@ -150,7 +182,9 @@ body {
     flex: 0 1 auto;
 }
 
-/* EXTRA LARGE PERCENTAGE TEXT */
+/* =========================================
+   PERCENTAGE TEXT
+========================================= */
 
 .kpi-percentage {
     display: inline-block;
@@ -173,16 +207,53 @@ body {
     flex: 0 0 auto;
 }
 
+/* =========================================
+   0's TO BUY - FIT THE COMPLETE NUMBER
+========================================= */
+
+.zero-panel .kpi-row {
+    width: 100%;
+    max-width: 100%;
+
+    padding: 0 12px;
+
+    gap: clamp(5px, 1vw, 18px);
+
+    justify-content: center;
+    align-items: baseline;
+}
+
+.zero-panel .kpi-value {
+    font-size: clamp(110px, 22vw, 380px);
+
+    letter-spacing: 0;
+    word-spacing: 0;
+
+    line-height: 1;
+
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.zero-panel .kpi-percentage {
+    font-size: clamp(65px, 8vw, 130px);
+
+    letter-spacing: 1px;
+
+    flex: 0 0 auto;
+}
+
 /* USD RATE */
 
 .panel > .kpi-value {
     width: 100%;
 }
 
-/* ZOOM ANIMATION */
+/* =========================================
+   NUMBER ZOOM ANIMATION
+========================================= */
 
 @keyframes numberPulse {
-
     0% {
         transform: scale(1);
     }
@@ -196,14 +267,9 @@ body {
     }
 }
 
-/* SUPPORTING TEXT */
-
-.panel p {
-    font-size: clamp(35px, 4vw, 60px);
-    font-weight: 800;
-}
-
-/* MEDIUM DISPLAY */
+/* =========================================
+   MEDIUM DISPLAY
+========================================= */
 
 @media screen and (max-width: 900px) {
 
@@ -219,6 +285,7 @@ body {
     .panel h2.usd-heading {
         font-size: clamp(75px, 11vw, 150px);
         letter-spacing: 3px;
+
         -webkit-text-stroke: 1px #000000;
     }
 
@@ -236,9 +303,20 @@ body {
     .kpi-row {
         gap: 15px;
     }
+
+    .zero-panel .kpi-value {
+        font-size: clamp(100px, 21vw, 300px);
+        letter-spacing: 0;
+    }
+
+    .zero-panel .kpi-percentage {
+        font-size: clamp(55px, 8vw, 100px);
+    }
 }
 
-/* SHORT DISPLAY */
+/* =========================================
+   SHORT DISPLAY
+========================================= */
 
 @media screen and (max-height: 800px) {
 
@@ -254,6 +332,7 @@ body {
     .panel h2.usd-heading {
         font-size: clamp(70px, 10vw, 140px);
         letter-spacing: 3px;
+
         -webkit-text-stroke: 1px #000000;
     }
 
@@ -267,9 +346,20 @@ body {
     .kpi-percentage {
         font-size: clamp(70px, 9vw, 130px);
     }
+
+    .zero-panel .kpi-value {
+        font-size: clamp(100px, 20vw, 320px);
+        letter-spacing: 0;
+    }
+
+    .zero-panel .kpi-percentage {
+        font-size: clamp(55px, 7vw, 100px);
+    }
 }
 
-/* VERY SHORT DISPLAY */
+/* =========================================
+   VERY SHORT DISPLAY
+========================================= */
 
 @media screen and (max-height: 550px) {
 
@@ -285,6 +375,7 @@ body {
     .panel h2.usd-heading {
         font-size: clamp(50px, 8vw, 100px);
         letter-spacing: 2px;
+
         -webkit-text-stroke: 0.8px #000000;
     }
 
@@ -299,14 +390,29 @@ body {
         letter-spacing: 0;
     }
 
+    .zero-panel .kpi-value {
+        font-size: clamp(85px, 18vw, 240px);
+        letter-spacing: 0;
+    }
+
+    .zero-panel .kpi-percentage {
+        font-size: clamp(45px, 6vw, 75px);
+    }
+
     .kpi-row {
         gap: 10px;
     }
 }
 
-/* REDUCED MOTION */
+/* =========================================
+   REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
+    .panel {
+        transition: none;
+    }
 
     .kpi-value {
         animation: none;

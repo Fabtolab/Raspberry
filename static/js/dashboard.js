@@ -1,7 +1,7 @@
 
 /* =========================================
    FAB.TO.LAB KPI MONITORING SYSTEM
-   LIVE OPENCART DATA
+   SMOOTH DASHBOARD ROTATION
 ========================================= */
 
 const REFRESH_INTERVAL_MS = 60000;
@@ -11,50 +11,35 @@ let currentPanel = 0;
 let rotationTimer = null;
 let refreshTimer = null;
 
-
-/* =========================================
-   HELPERS
-========================================= */
-
 function byId(id) {
     return document.getElementById(id);
 }
 
 function number(value) {
-
-    if (
-        value === null ||
-        value === undefined ||
-        value === ""
-    ) {
+    if (value === null || value === undefined || value === "") {
         return 0;
     }
 
     const parsed = Number(value);
-
     return Number.isFinite(parsed) ? parsed : 0;
 }
 
 function formatNumber(value) {
-
     return Math.round(number(value)).toLocaleString("en-IN");
 }
 
 function formatDecimal(value) {
-
     return number(value).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
 }
 
-
 /* =========================================
-   CALCULATE PERCENTAGE
+   PERCENTAGE CALCULATION
 ========================================= */
 
 function calculatePercentage(count, totalProducts) {
-
     if (totalProducts <= 0) {
         return 0;
     }
@@ -63,17 +48,14 @@ function calculatePercentage(count, totalProducts) {
 }
 
 function formatPercentage(value) {
-
     return number(value).toFixed(2) + "%";
 }
-
 
 /* =========================================
    API VALIDATION
 ========================================= */
 
 function validateApiData(data) {
-
     if (!data || typeof data !== "object") {
         throw new Error("Invalid API response.");
     }
@@ -103,15 +85,12 @@ function validateApiData(data) {
     }
 }
 
-
 /* =========================================
-   KPI 1: NEGATIVES + PERCENTAGE
+   NEGATIVES
 ========================================= */
 
 function renderNegativeStock(data) {
-
     const count = number(data.kpis.negative_stock_count);
-
     const totalProducts = number(data.total_products);
 
     const percentage = calculatePercentage(
@@ -124,36 +103,24 @@ function renderNegativeStock(data) {
 
     byId("negative-stock-percentage").textContent =
         "(" + formatPercentage(percentage) + ")";
-
-    console.log(
-        "Negative SKUs:",
-        count,
-        "Percentage:",
-        formatPercentage(percentage)
-    );
 }
 
-
 /* =========================================
-   KPI 2: 0's TO BUY + PERCENTAGE
-   Stored quantity 0 and 1000 ONLY
+   0's TO BUY
+   ONLY STORED QUANTITY 0 AND 1000
 ========================================= */
 
 function renderZeroToBuy(data) {
-
     const products = data.products;
-
     const totalProducts = number(data.total_products);
 
     const zeroToBuyProducts = products.filter(product => {
-
         const storedQuantity = number(product.stored_quantity);
 
         return (
             storedQuantity === 0 ||
             storedQuantity === 1000
         );
-
     });
 
     const count = zeroToBuyProducts.length;
@@ -169,92 +136,64 @@ function renderZeroToBuy(data) {
     byId("zero-to-buy-percentage").textContent =
         "(" + formatPercentage(percentage) + ")";
 
-    console.log(
-        "0's TO BUY:",
-        count,
-        "Percentage:",
-        formatPercentage(percentage)
-    );
+    console.log("0's TO BUY:", count);
+    console.log("0's TO BUY percentage:", formatPercentage(percentage));
 }
 
-
 /* =========================================
-   KPI 3: TODAY'S USD RATE
+   USD RATE
 ========================================= */
 
 function renderUsdRate(data) {
-
     const rate = number(data.kpis.usd_inr_rate);
 
     byId("usd-inr-rate").textContent =
         "₹" + formatDecimal(rate);
-
-    console.log("USD to INR rate:", rate);
 }
 
-
 /* =========================================
-   UPDATE ALL KPI DATA
+   UPDATE DASHBOARD
 ========================================= */
 
 function updateDashboard(data) {
-
     validateApiData(data);
 
     renderNegativeStock(data);
-
     renderZeroToBuy(data);
-
     renderUsdRate(data);
 
-    console.log(
-        "Dashboard updated:",
-        new Date().toLocaleString()
-    );
-
-    console.log(
-        "Total active products:",
-        data.total_products
-    );
+    console.log("Dashboard data updated.");
+    console.log("Total active products:", data.total_products);
 }
 
-
 /* =========================================
-   CLEAR VALUES WHEN API FAILS
+   CLEAR VALUES
 ========================================= */
 
 function clearDashboard() {
-
     byId("negative-stock-count").textContent = "--";
-
     byId("negative-stock-percentage").textContent = "(--%)";
 
     byId("zero-to-buy-count").textContent = "--";
-
     byId("zero-to-buy-percentage").textContent = "(--%)";
 
     byId("usd-inr-rate").textContent = "--";
 }
 
-
 /* =========================================
-   PANEL ROTATION
+   SMOOTH PANEL ROTATION
    EVERY 5 SECONDS
 ========================================= */
 
 function initializeRotation() {
-
     const panels = document.querySelectorAll(".panel");
 
-    if (panels.length === 0) return;
+    if (panels.length === 0) {
+        return;
+    }
 
     panels.forEach((panel, index) => {
-
-        panel.classList.toggle(
-            "active",
-            index === 0
-        );
-
+        panel.classList.toggle("active", index === 0);
     });
 
     currentPanel = 0;
@@ -264,7 +203,6 @@ function initializeRotation() {
     }
 
     rotationTimer = setInterval(() => {
-
         panels[currentPanel].classList.remove("active");
 
         currentPanel++;
@@ -278,15 +216,12 @@ function initializeRotation() {
     }, SLIDE_INTERVAL_MS);
 }
 
-
 /* =========================================
-   FETCH DATA FROM FLASK API
+   LOAD DASHBOARD DATA
 ========================================= */
 
 async function loadDashboard() {
-
     try {
-
         const response = await fetch(
             "/api/products?_=" + Date.now(),
             {
@@ -301,11 +236,9 @@ async function loadDashboard() {
         );
 
         if (!response.ok) {
-
             throw new Error(
                 "Flask API returned HTTP " + response.status
             );
-
         }
 
         const data = await response.json();
@@ -313,23 +246,16 @@ async function loadDashboard() {
         updateDashboard(data);
 
     } catch (error) {
-
-        console.error(
-            "Dashboard loading error:",
-            error
-        );
-
+        console.error("Dashboard loading error:", error);
         clearDashboard();
     }
 }
-
 
 /* =========================================
    INITIALIZE DASHBOARD
 ========================================= */
 
 function initializeDashboard() {
-
     initializeRotation();
 
     loadDashboard();
@@ -344,16 +270,11 @@ function initializeDashboard() {
     );
 }
 
-
 if (document.readyState === "loading") {
-
     document.addEventListener(
         "DOMContentLoaded",
         initializeDashboard
     );
-
 } else {
-
     initializeDashboard();
-
 }
