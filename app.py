@@ -39,7 +39,6 @@ API_TIMEOUT = 60
 
 def load_products():
 
-    # Reload environment file to pick up any updated API key.
     load_dotenv(dotenv_path=ENV_FILE, override=True)
 
     api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
@@ -80,7 +79,7 @@ def load_products():
         if error.code in (401, 403):
             raise RuntimeError(
                 f"API authentication failed ({error.code}). "
-                "Check that the PHP API key and .env key match."
+                "Check PHP API key and .env key."
             ) from error
 
         raise RuntimeError(
@@ -126,15 +125,24 @@ def load_products():
             "API response does not contain valid KPI information."
         )
 
-    # --------------------------------------------------------
-    # VERIFY UPDATED NEGATIVE STOCK KPI
-    # --------------------------------------------------------
-
     kpis = data["kpis"]
 
     if "negative_stock_count" not in kpis:
         raise RuntimeError(
-            "Updated negative_stock_count is missing from PHP API."
+            "Negative stock count is missing from PHP API."
+        )
+
+    if "usd_inr_rate" not in kpis:
+        raise RuntimeError(
+            "USD exchange rate is missing from PHP API."
+        )
+
+    if (
+        kpis["usd_inr_rate"] is None or
+        float(kpis["usd_inr_rate"]) <= 0
+    ):
+        raise RuntimeError(
+            "Invalid USD exchange rate received."
         )
 
     # --------------------------------------------------------
@@ -145,6 +153,11 @@ def load_products():
         "Live OpenCart API loaded: Products=%s, Negative Stock=%s",
         data.get("total_products", 0),
         kpis.get("negative_stock_count", 0)
+    )
+
+    app.logger.info(
+        "External USD/INR exchange rate: %s",
+        kpis.get("usd_inr_rate")
     )
 
     return data
@@ -180,7 +193,6 @@ def get_products():
 
     try:
 
-        # Always fetch fresh data from PHP.
         data = load_products()
 
         response = jsonify(data)

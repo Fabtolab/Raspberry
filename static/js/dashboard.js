@@ -1,6 +1,7 @@
 
 /* =========================================
    FAB.TO.LAB KPI MONITORING SYSTEM
+   LIVE OPENCART DATA
 ========================================= */
 
 const REFRESH_INTERVAL_MS = 60000;
@@ -9,6 +10,7 @@ const SLIDE_INTERVAL_MS = 5000;
 let currentPanel = 0;
 let rotationTimer = null;
 let refreshTimer = null;
+
 
 /* =========================================
    HELPERS
@@ -19,87 +21,89 @@ function byId(id) {
 }
 
 function number(value) {
-    if (value === null || value === undefined || value === "") {
+
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
         return 0;
     }
 
     const parsed = Number(value);
+
     return Number.isFinite(parsed) ? parsed : 0;
 }
 
 function formatNumber(value) {
+
     return Math.round(number(value)).toLocaleString("en-IN");
 }
 
 function formatDecimal(value) {
+
     return number(value).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
     });
 }
 
+
 /* =========================================
-   API KPI READER
+   API VALIDATION
 ========================================= */
 
-function getApiMetric(data, names) {
+function validateApiData(data) {
 
-    const sources = [
-        data.kpis,
-        data.metrics,
-        data
-    ];
-
-    for (const source of sources) {
-
-        if (!source || typeof source !== "object") {
-            continue;
-        }
-
-        for (const name of names) {
-
-            if (
-                source[name] !== undefined &&
-                source[name] !== null &&
-                source[name] !== ""
-            ) {
-                return source[name];
-            }
-        }
+    if (!data || typeof data !== "object") {
+        throw new Error("Invalid API response.");
     }
 
-    return null;
+    if (data.success !== true) {
+        throw new Error("OpenCart API request failed.");
+    }
+
+    if (!Array.isArray(data.products)) {
+        throw new Error("Product data is missing.");
+    }
+
+    if (!data.kpis || typeof data.kpis !== "object") {
+        throw new Error("KPI data is missing.");
+    }
+
+    if (
+        data.kpis.negative_stock_count === undefined ||
+        data.kpis.usd_inr_rate === undefined
+    ) {
+        throw new Error("Required KPI values are missing.");
+    }
+
+    if (number(data.kpis.usd_inr_rate) <= 0) {
+        throw new Error("Invalid USD/INR exchange rate.");
+    }
 }
+
 
 /* =========================================
    KPI 1: NEGATIVES
 ========================================= */
 
-function calculateNegativeStock(data) {
+function renderNegativeStock(data) {
 
-    const count = getApiMetric(data, [
-        "negative_stock_count"
-    ]);
-
-    if (count === null) {
-        byId("negative-stock-count").textContent = "--";
-        return;
-    }
+    const count = data.kpis.negative_stock_count;
 
     byId("negative-stock-count").textContent =
         formatNumber(count);
 }
 
+
 /* =========================================
    KPI 2: 0's TO BUY
 ========================================= */
 
-function calculateZeroToBuy(products) {
+function renderZeroToBuy(data) {
 
-    if (!Array.isArray(products)) {
-        byId("zero-to-buy-count").textContent = "--";
-        return;
-    }
+    const products = data.products;
 
     const zeroToBuyProducts = products.filter(product => {
 
@@ -119,8 +123,12 @@ function calculateZeroToBuy(products) {
     byId("zero-to-buy-count").textContent =
         formatNumber(zeroToBuyProducts.length);
 
-    console.log("0's TO BUY:", zeroToBuyProducts.length);
+    console.log(
+        "0's TO BUY:",
+        zeroToBuyProducts.length
+    );
 }
+
 
 /* =========================================
    KPI 3: TODAY'S USD RATE
@@ -128,55 +136,14 @@ function calculateZeroToBuy(products) {
 
 function renderUsdRate(data) {
 
-    const rate = getApiMetric(data, [
-        "usd_inr_rate"
-    ]);
-
-    if (rate === null || number(rate) <= 0) {
-
-        byId("usd-inr-rate").textContent = "--";
-        return;
-    }
+    const rate = number(data.kpis.usd_inr_rate);
 
     byId("usd-inr-rate").textContent =
         "₹" + formatDecimal(rate);
 
-    const updatedAt = getApiMetric(data, [
-        "usd_inr_updated_at"
-    ]);
-
-    if (updatedAt) {
-        byId("usd-rate-updated").textContent =
-            "Last updated: " + updatedAt;
-    } else {
-        byId("usd-rate-updated").textContent =
-            "USD / INR";
-    }
-
     console.log("USD to INR rate:", rate);
 }
 
-/* =========================================
-   KPI 4: SUCCESSFUL SALES
-========================================= */
-
-function renderSuccessfulSales(data) {
-
-    const value = getApiMetric(data, [
-        "successful_sales_percentage",
-        "successful_sales",
-        "success_rate"
-    ]);
-
-    if (value === null) {
-
-        byId("successful-sales").textContent = "--%";
-        return;
-    }
-
-    byId("successful-sales").textContent =
-        formatDecimal(value) + "%";
-}
 
 /* =========================================
    UPDATE ALL KPI DATA
@@ -184,20 +151,44 @@ function renderSuccessfulSales(data) {
 
 function updateDashboard(data) {
 
-    if (!data || !Array.isArray(data.products)) {
-        throw new Error("Invalid API response.");
-    }
+    validateApiData(data);
 
-    calculateNegativeStock(data);
+    renderNegativeStock(data);
 
-    calculateZeroToBuy(data.products);
+    renderZeroToBuy(data);
 
     renderUsdRate(data);
 
-    renderSuccessfulSales(data);
+    console.log(
+        "Dashboard updated:",
+        new Date().toLocaleString()
+    );
 
-    console.log("Dashboard updated:", new Date().toLocaleString());
+    console.log(
+        "Database source:",
+        data.data_source
+    );
+
+    console.log(
+        "Total products:",
+        data.total_products
+    );
 }
+
+
+/* =========================================
+   CLEAR VALUES WHEN API FAILS
+========================================= */
+
+function clearDashboard() {
+
+    byId("negative-stock-count").textContent = "--";
+
+    byId("zero-to-buy-count").textContent = "--";
+
+    byId("usd-inr-rate").textContent = "--";
+}
+
 
 /* =========================================
    PANEL ROTATION
@@ -211,7 +202,12 @@ function initializeRotation() {
     if (panels.length === 0) return;
 
     panels.forEach((panel, index) => {
-        panel.classList.toggle("active", index === 0);
+
+        panel.classList.toggle(
+            "active",
+            index === 0
+        );
+
     });
 
     currentPanel = 0;
@@ -235,6 +231,7 @@ function initializeRotation() {
     }, SLIDE_INTERVAL_MS);
 }
 
+
 /* =========================================
    FETCH DATA FROM FLASK API
 ========================================= */
@@ -257,37 +254,38 @@ async function loadDashboard() {
         );
 
         if (!response.ok) {
+
             throw new Error(
                 "Flask API returned HTTP " + response.status
             );
+
         }
 
         const data = await response.json();
-
-        if (
-            !data.success ||
-            !Array.isArray(data.products)
-        ) {
-            throw new Error("Invalid API response.");
-        }
 
         updateDashboard(data);
 
     } catch (error) {
 
-        console.error("Dashboard loading error:", error);
+        console.error(
+            "Dashboard loading error:",
+            error
+        );
+
+        clearDashboard();
     }
 }
 
+
 /* =========================================
-   INITIALIZE
+   INITIALIZE DASHBOARD
 ========================================= */
 
 function initializeDashboard() {
 
-    loadDashboard();
-
     initializeRotation();
+
+    loadDashboard();
 
     if (refreshTimer !== null) {
         clearInterval(refreshTimer);
@@ -299,6 +297,7 @@ function initializeDashboard() {
     );
 }
 
+
 if (document.readyState === "loading") {
 
     document.addEventListener(
@@ -309,4 +308,5 @@ if (document.readyState === "loading") {
 } else {
 
     initializeDashboard();
+
 }
