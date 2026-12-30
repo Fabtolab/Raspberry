@@ -2,7 +2,7 @@
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
    EXTREME LARGE - EXTRA BOLD HEADINGS
-   RASPBERRY PI OPTIMIZED NUMBER SPACING
+   BRIGHT RED NUMBERS + ZOOM ANIMATION
 ========================================= */
 
 * {
@@ -102,7 +102,7 @@ body {
     margin-bottom: 15px;
 }
 
-/* KPI NUMBERS - RASPBERRY PI DISPLAY */
+/* KPI NUMBERS - BRIGHT RED */
 
 .kpi-value {
     width: 100%;
@@ -115,20 +115,25 @@ body {
 
     line-height: 1.1;
 
-    color: #e00000;
+    color: #ff0000 !important;
     text-align: center;
 
     white-space: nowrap;
 
     font-family: Arial Black, Arial, sans-serif;
 
-    -webkit-text-stroke: 1px #e00000;
-    text-shadow: 1px 0 #e00000, -1px 0 #e00000;
+    -webkit-text-fill-color: #ff0000;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+
+    animation: numberPulse 2.5s ease-in-out infinite;
+    transform-origin: center center;
 }
 
-/* KPI ZOOM ANIMATION */
+/* ZOOM ANIMATION */
 
 @keyframes numberPulse {
+
     0% {
         transform: scale(1);
     }
