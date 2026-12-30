@@ -101,21 +101,18 @@ function renderNegativeStock(data) {
    KPI 2: 0's TO BUY
 ========================================= */
 
+
 function renderZeroToBuy(data) {
 
     const products = data.products;
 
     const zeroToBuyProducts = products.filter(product => {
 
-        const productId = number(product.product_id);
-        const storedQuantity = number(product.stored_quantity);
-        const actualStock = number(product.actual_stock);
+        const storedQuantity = Number(product.stored_quantity);
 
         return (
-            productId !== 478 &&
-            storedQuantity !== 0 &&
-            storedQuantity !== 10000 &&
-            actualStock === 0
+            storedQuantity === 0 ||
+            storedQuantity === 1000
         );
 
     });
