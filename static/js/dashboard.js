@@ -50,6 +50,25 @@ function formatDecimal(value) {
 
 
 /* =========================================
+   CALCULATE PERCENTAGE
+========================================= */
+
+function calculatePercentage(count, totalProducts) {
+
+    if (totalProducts <= 0) {
+        return 0;
+    }
+
+    return (count / totalProducts) * 100;
+}
+
+function formatPercentage(value) {
+
+    return number(value).toFixed(2) + "%";
+}
+
+
+/* =========================================
    API VALIDATION
 ========================================= */
 
@@ -73,42 +92,62 @@ function validateApiData(data) {
 
     if (
         data.kpis.negative_stock_count === undefined ||
-        data.kpis.usd_inr_rate === undefined
+        data.kpis.usd_inr_rate === undefined ||
+        data.total_products === undefined
     ) {
         throw new Error("Required KPI values are missing.");
     }
 
     if (number(data.kpis.usd_inr_rate) <= 0) {
-        throw new Error("Invalid USD/INR exchange rate.");
+        throw new Error("Invalid USD exchange rate.");
     }
 }
 
 
 /* =========================================
-   KPI 1: NEGATIVES
+   KPI 1: NEGATIVES + PERCENTAGE
 ========================================= */
 
 function renderNegativeStock(data) {
 
-    const count = data.kpis.negative_stock_count;
+    const count = number(data.kpis.negative_stock_count);
+
+    const totalProducts = number(data.total_products);
+
+    const percentage = calculatePercentage(
+        count,
+        totalProducts
+    );
 
     byId("negative-stock-count").textContent =
         formatNumber(count);
+
+    byId("negative-stock-percentage").textContent =
+        "(" + formatPercentage(percentage) + ")";
+
+    console.log(
+        "Negative SKUs:",
+        count,
+        "Percentage:",
+        formatPercentage(percentage)
+    );
 }
 
 
 /* =========================================
-   KPI 2: 0's TO BUY
+   KPI 2: 0's TO BUY + PERCENTAGE
+   Stored quantity 0 and 1000 ONLY
 ========================================= */
-
 
 function renderZeroToBuy(data) {
 
     const products = data.products;
 
+    const totalProducts = number(data.total_products);
+
     const zeroToBuyProducts = products.filter(product => {
 
-        const storedQuantity = Number(product.stored_quantity);
+        const storedQuantity = number(product.stored_quantity);
 
         return (
             storedQuantity === 0 ||
@@ -117,12 +156,24 @@ function renderZeroToBuy(data) {
 
     });
 
+    const count = zeroToBuyProducts.length;
+
+    const percentage = calculatePercentage(
+        count,
+        totalProducts
+    );
+
     byId("zero-to-buy-count").textContent =
-        formatNumber(zeroToBuyProducts.length);
+        formatNumber(count);
+
+    byId("zero-to-buy-percentage").textContent =
+        "(" + formatPercentage(percentage) + ")";
 
     console.log(
         "0's TO BUY:",
-        zeroToBuyProducts.length
+        count,
+        "Percentage:",
+        formatPercentage(percentage)
     );
 }
 
@@ -162,12 +213,7 @@ function updateDashboard(data) {
     );
 
     console.log(
-        "Database source:",
-        data.data_source
-    );
-
-    console.log(
-        "Total products:",
+        "Total active products:",
         data.total_products
     );
 }
@@ -181,7 +227,11 @@ function clearDashboard() {
 
     byId("negative-stock-count").textContent = "--";
 
+    byId("negative-stock-percentage").textContent = "(--%)";
+
     byId("zero-to-buy-count").textContent = "--";
+
+    byId("zero-to-buy-percentage").textContent = "(--%)";
 
     byId("usd-inr-rate").textContent = "--";
 }

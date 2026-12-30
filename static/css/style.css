@@ -1,8 +1,9 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   EXTREME LARGE - EXTRA BOLD HEADINGS
-   BRIGHT RED NUMBERS + ZOOM ANIMATION
+   BRIGHT RED NUMBERS
+   ZOOM ANIMATION
+   SMALL PERCENTAGE BESIDE NUMBERS
 ========================================= */
 
 * {
@@ -59,7 +60,7 @@ body {
     display: flex;
 }
 
-/* EXTREMELY LARGE AND EXTRA BOLD HEADINGS */
+/* MAIN HEADINGS */
 
 .panel h2 {
     width: 100%;
@@ -82,7 +83,7 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* SPECIAL HEADING - TODAY'S USD RATE */
+/* USD HEADING */
 
 .panel h2.usd-heading {
     width: 100%;
@@ -102,10 +103,27 @@ body {
     margin-bottom: 15px;
 }
 
-/* KPI NUMBERS - BRIGHT RED */
+/* NUMBER AND PERCENTAGE ROW */
+
+.kpi-row {
+    width: 100%;
+
+    display: flex;
+    flex-direction: row;
+
+    justify-content: center;
+    align-items: baseline;
+
+    gap: clamp(12px, 2vw, 35px);
+
+    white-space: nowrap;
+    overflow: visible;
+}
+
+/* MAIN KPI NUMBERS */
 
 .kpi-value {
-    width: 100%;
+    width: auto;
 
     font-size: clamp(220px, 36vw, 650px);
     font-weight: 1000;
@@ -116,18 +134,49 @@ body {
     line-height: 1.1;
 
     color: #ff0000 !important;
-    text-align: center;
-
-    white-space: nowrap;
-
-    font-family: Arial Black, Arial, sans-serif;
 
     -webkit-text-fill-color: #ff0000;
     -webkit-text-stroke: 0;
     text-shadow: none;
 
+    text-align: center;
+    white-space: nowrap;
+
+    font-family: Arial Black, Arial, sans-serif;
+
     animation: numberPulse 2.5s ease-in-out infinite;
     transform-origin: center center;
+
+    flex: 0 1 auto;
+}
+
+/* SMALL PERCENTAGE BESIDE MAIN NUMBER */
+
+.kpi-percentage {
+    display: inline-block;
+
+    font-family: Arial Black, Arial, sans-serif;
+
+    font-size: clamp(35px, 5vw, 95px);
+    font-weight: 1000;
+
+    letter-spacing: 2px;
+
+    color: #ff0000 !important;
+
+    -webkit-text-fill-color: #ff0000;
+    -webkit-text-stroke: 0;
+    text-shadow: none;
+
+    white-space: nowrap;
+
+    flex: 0 0 auto;
+}
+
+/* USD RATE DOES NOT NEED A PERCENTAGE */
+
+.panel > .kpi-value {
+    width: 100%;
 }
 
 /* ZOOM ANIMATION */
@@ -178,6 +227,15 @@ body {
         letter-spacing: 12px;
         word-spacing: 12px;
     }
+
+    .kpi-percentage {
+        font-size: clamp(30px, 5vw, 65px);
+        letter-spacing: 1px;
+    }
+
+    .kpi-row {
+        gap: 15px;
+    }
 }
 
 /* SHORT DISPLAY */
@@ -205,6 +263,10 @@ body {
         word-spacing: 12px;
         line-height: 0.9;
     }
+
+    .kpi-percentage {
+        font-size: clamp(30px, 4.5vw, 65px);
+    }
 }
 
 /* VERY SHORT DISPLAY */
@@ -230,6 +292,15 @@ body {
         font-size: clamp(130px, 25vw, 330px);
         letter-spacing: 8px;
         word-spacing: 8px;
+    }
+
+    .kpi-percentage {
+        font-size: clamp(25px, 4vw, 45px);
+        letter-spacing: 0;
+    }
+
+    .kpi-row {
+        gap: 10px;
     }
 }
 
