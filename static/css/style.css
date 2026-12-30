@@ -104,23 +104,15 @@ body {
 /* KPI NUMBERS */
 
 .kpi-value {
-    width: 100%;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
     font-size: clamp(220px, 36vw, 650px);
     font-weight: 1000;
-
-    line-height: 0.9;
-    letter-spacing: -7px;
-
+    letter-spacing: 20px;
+    word-spacing: 20px;
+    line-height: 1.1;
+    color: #e00000;
+    text-align: center;
     white-space: nowrap;
-    color: #ff2020;
-
-    transform-origin: center;
-    animation: numberPulse 1.5s ease-in-out infinite;
+    font-family: Arial Black, Arial, sans-serif;
 }
 
 /* KPI ZOOM ANIMATION */
