@@ -1,7 +1,7 @@
 
 /* =========================================
    FAB.TO.LAB FULL SCREEN KPI DISPLAY
-   EXTRA LARGE TEXT - MINIMUM EMPTY SPACE
+   LARGE TEXT - MINIMUM EMPTY SPACE
 ========================================= */
 
 * {
@@ -37,6 +37,7 @@ body {
 
 .panel {
     display: none;
+
     width: 100%;
     height: 100%;
 
@@ -45,12 +46,13 @@ body {
     align-items: center;
 
     text-align: center;
-    padding: 5px;
+    padding: 2px;
+    gap: 0;
     overflow: hidden;
 
     background: #ffffff;
-    border: 5px solid #ff2020;
-    border-radius: 12px;
+    border: 4px solid #ff2020;
+    border-radius: 10px;
 }
 
 .panel.active {
@@ -61,9 +63,9 @@ body {
 
 .panel h2 {
     width: 100%;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 
-    font-size: clamp(65px, 8vw, 145px);
+    font-size: clamp(75px, 8vw, 155px);
     font-weight: 1000;
 
     line-height: 1;
@@ -75,8 +77,6 @@ body {
 
 /* KPI NUMBERS */
 
-/* KPI NUMBERS */
-
 .kpi-value {
     width: 100%;
 
@@ -84,11 +84,11 @@ body {
     align-items: center;
     justify-content: center;
 
-    font-size: clamp(180px, 25vw, 460px);
+    font-size: clamp(190px, 29vw, 510px);
     font-weight: 1000;
 
-    line-height: 1;
-    letter-spacing: -5px;
+    line-height: 0.95;
+    letter-spacing: -6px;
 
     white-space: nowrap;
     color: #ff2020;
@@ -107,7 +107,7 @@ body {
     }
 
     50% {
-        transform: scale(1.08);
+        transform: scale(1.02);
     }
 
     100% {
@@ -118,9 +118,9 @@ body {
 /* KPI UNIT */
 
 .kpi-unit {
-    margin-top: 8px;
+    margin-top: 5px;
 
-    font-size: clamp(75px, 10vw, 155px);
+    font-size: clamp(75px, 9vw, 145px);
     font-weight: 1000;
 
     line-height: 1;
@@ -140,22 +140,22 @@ body {
 
     .panel {
         border-width: 4px;
-        padding: 5px;
+        padding: 2px;
     }
 
     .panel h2 {
-        font-size: clamp(55px, 9vw, 100px);
-        margin-bottom: 10px;
+        font-size: clamp(55px, 8vw, 100px);
+        margin-bottom: 5px;
     }
 
     .kpi-value {
-        font-size: clamp(150px, 30vw, 350px);
-        letter-spacing: -5px;
+        font-size: clamp(150px, 26vw, 330px);
+        letter-spacing: -3px;
     }
 
     .kpi-unit {
-        font-size: clamp(60px, 9vw, 100px);
-        margin-top: 8px;
+        font-size: clamp(55px, 8vw, 95px);
+        margin-top: 5px;
     }
 }
 
@@ -164,17 +164,18 @@ body {
 @media screen and (max-height: 800px) {
 
     .panel h2 {
-        font-size: clamp(55px, 7vw, 110px);
-        margin-bottom: 5px;
+        font-size: clamp(60px, 7vw, 115px);
+        margin-bottom: 3px;
     }
 
     .kpi-value {
-        font-size: clamp(180px, 27vw, 450px);
+        font-size: clamp(170px, 25vw, 420px);
+        line-height: 0.95;
     }
 
     .kpi-unit {
-        font-size: clamp(65px, 8vw, 115px);
-        margin-top: 5px;
+        font-size: clamp(60px, 8vw, 110px);
+        margin-top: 3px;
     }
 }
 
@@ -189,6 +190,7 @@ body {
 
     .kpi-value {
         font-size: clamp(130px, 22vw, 300px);
+        letter-spacing: -3px;
     }
 
     .kpi-unit {
