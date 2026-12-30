@@ -1,7 +1,7 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   EXTRA LARGE TEXT - FULL SCREEN
+   EXTRA LARGE & EXTRA BOLD TEXT
 ========================================= */
 
 * {
@@ -58,20 +58,23 @@ body {
     display: flex;
 }
 
-/* HEADINGS */
+/* EXTRA LARGE & EXTRA BOLD HEADINGS */
 
 .panel h2 {
     width: 100%;
     margin-bottom: 5px;
 
-    font-size: clamp(80px, 10vw, 180px);
+    font-size: clamp(100px, 12vw, 210px);
     font-weight: 1000;
 
     line-height: 0.95;
-    letter-spacing: -3px;
+    letter-spacing: -4px;
 
     text-align: center;
     color: #000000;
+
+    -webkit-text-stroke: 2px #000000;
+    text-shadow: 1px 1px 0 #000000;
 }
 
 /* KPI NUMBERS */
@@ -136,7 +139,9 @@ body {
 @media screen and (max-width: 900px) {
 
     .panel h2 {
-        font-size: clamp(65px, 10vw, 125px);
+        font-size: clamp(75px, 11vw, 145px);
+        font-weight: 1000;
+        letter-spacing: -3px;
         margin-bottom: 5px;
     }
 
@@ -155,7 +160,9 @@ body {
 @media screen and (max-height: 800px) {
 
     .panel h2 {
-        font-size: clamp(65px, 9vw, 135px);
+        font-size: clamp(75px, 10vw, 155px);
+        font-weight: 1000;
+        letter-spacing: -3px;
         margin-bottom: 3px;
     }
 
@@ -175,7 +182,9 @@ body {
 @media screen and (max-height: 550px) {
 
     .panel h2 {
-        font-size: clamp(45px, 7vw, 90px);
+        font-size: clamp(50px, 8vw, 105px);
+        font-weight: 1000;
+        letter-spacing: -2px;
         margin-bottom: 2px;
     }
 
@@ -192,6 +201,7 @@ body {
 /* REDUCED MOTION */
 
 @media (prefers-reduced-motion: reduce) {
+
     .kpi-value {
         animation: none;
     }
