@@ -101,19 +101,28 @@ body {
 
 /* ZOOM ANIMATION */
 
+
+/* STRONGER KPI ZOOM ANIMATION */
+
 @keyframes numberPulse {
     0% {
         transform: scale(1);
     }
 
     50% {
-        transform: scale(1.015);
+        transform: scale(1.06);
     }
 
     100% {
         transform: scale(1);
     }
 }
+
+.kpi-value {
+    animation: numberPulse 1.5s ease-in-out infinite;
+    transform-origin: center;
+}
+
 
 /* KPI UNIT */
 
