@@ -81,6 +81,15 @@ body {
     overflow-wrap: anywhere;
 }
 
+/* SPECIAL HEADING - TODAY USD RATE */
+
+.panel h2.usd-heading {
+    font-size: clamp(100px, 16vw, 300px);
+    letter-spacing: 5px;
+    white-space: nowrap;
+    overflow-wrap: normal;
+}
+
 /* KPI NUMBERS */
 
 .kpi-value {
@@ -148,6 +157,11 @@ body {
         margin-bottom: 10px;
     }
 
+    .panel h2.usd-heading {
+        font-size: clamp(75px, 13vw, 190px);
+        letter-spacing: 3px;
+    }
+
     .kpi-value {
         font-size: clamp(180px, 34vw, 440px);
         letter-spacing: -4px;
@@ -166,6 +180,11 @@ body {
         font-size: clamp(130px, 19vw, 300px);
         letter-spacing: 4px;
         margin-bottom: 8px;
+    }
+
+    .panel h2.usd-heading {
+        font-size: clamp(70px, 12vw, 180px);
+        letter-spacing: 3px;
     }
 
     .kpi-value {
@@ -187,6 +206,11 @@ body {
         font-size: clamp(85px, 13vw, 180px);
         letter-spacing: 3px;
         margin-bottom: 5px;
+    }
+
+    .panel h2.usd-heading {
+        font-size: clamp(55px, 9vw, 120px);
+        letter-spacing: 2px;
     }
 
     .kpi-value {
