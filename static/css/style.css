@@ -1,9 +1,9 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   ULTRA SMOOTH CROSSFADE ROTATION
+   SIMPLE PANEL ROTATION - NO ANIMATION
    EXTRA LARGE KPI NUMBERS
-   IMPROVED 0's TO BUY SPACING
+   ORIGINAL PERCENTAGE POSITION
 ========================================= */
 
 * {
@@ -31,20 +31,16 @@ body {
 
 .dashboard {
     position: relative;
-
     width: 100%;
     height: 100vh;
     height: 100dvh;
-
     padding: 2px;
-
     background: #ffffff;
     overflow: hidden;
 }
 
 /* =========================================
-   KPI PANEL
-   CLEAN CROSSFADE ANIMATION
+   KPI PANEL - NO PANEL ANIMATION
 ========================================= */
 
 .panel {
@@ -53,7 +49,6 @@ body {
 
     display: flex;
     flex-direction: column;
-
     justify-content: center;
     align-items: center;
 
@@ -61,7 +56,6 @@ body {
     gap: 0;
 
     overflow: hidden;
-
     background: #ffffff;
 
     border: 4px solid #ff2020;
@@ -70,28 +64,13 @@ body {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-
-    transform: none;
-
-    transition:
-        opacity 1.2s ease-in-out,
-        visibility 0s linear 1.2s;
 }
-
-/* ACTIVE PANEL */
 
 .panel.active {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-
-    transform: none;
-
     z-index: 2;
-
-    transition:
-        opacity 1.2s ease-in-out,
-        visibility 0s;
 }
 
 /* =========================================
@@ -100,17 +79,14 @@ body {
 
 .panel h2 {
     width: 100%;
-
     margin-bottom: 15px;
 
     font-family: Arial Black, Arial, Helvetica, sans-serif;
-
     font-size: clamp(220px, 29vw, 550px);
     font-weight: 1000;
 
     line-height: 1.05;
     letter-spacing: 7px;
-
     text-align: center;
 
     color: #000000;
@@ -137,7 +113,6 @@ body {
     line-height: 1.1;
 
     -webkit-text-stroke: 1.5px #000000;
-
     text-shadow: 1px 0 #000000;
 
     white-space: nowrap;
@@ -160,7 +135,6 @@ body {
     align-items: center;
 
     gap: 45px;
-
     padding: 0 20px;
 
     white-space: nowrap;
@@ -168,7 +142,7 @@ body {
 }
 
 /* =========================================
-   MAIN KPI NUMBERS
+   MAIN KPI NUMBERS - LARGE
 ========================================= */
 
 .kpi-value {
@@ -179,7 +153,6 @@ body {
 
     letter-spacing: 12px;
     word-spacing: 12px;
-
     line-height: 1.1;
 
     color: #ff0000 !important;
@@ -188,22 +161,19 @@ body {
     -webkit-text-stroke: 0;
 
     text-shadow: none;
-
     text-align: center;
-
     white-space: nowrap;
 
     font-family: Arial Black, Arial, sans-serif;
 
     animation: numberPulse 3s ease-in-out infinite;
-
     transform-origin: center center;
 
     flex: 0 1 auto;
 }
 
 /* =========================================
-   PERCENTAGE TEXT
+   PERCENTAGE - ORIGINAL POSITION AND SIZE
 ========================================= */
 
 .kpi-percentage {
@@ -222,7 +192,6 @@ body {
     -webkit-text-stroke: 0;
 
     text-shadow: none;
-
     white-space: nowrap;
 
     flex: 0 0 auto;
@@ -230,7 +199,7 @@ body {
 
 /* =========================================
    0's TO BUY
-   LARGER NUMBER + MORE SPACING
+   LARGE NUMBER + ORIGINAL PERCENTAGE POSITION
 ========================================= */
 
 .zero-panel .kpi-row {
@@ -242,10 +211,10 @@ body {
     justify-content: center;
     align-items: center;
 
-    gap: 85px;
+    gap: 45px;
 
-    padding-left: 40px;
-    padding-right: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 
 .zero-panel .kpi-value {
@@ -253,7 +222,6 @@ body {
 
     letter-spacing: 3px;
     word-spacing: 3px;
-
     line-height: 1.1;
 
     flex: 0 1 auto;
@@ -281,7 +249,6 @@ body {
 ========================================= */
 
 @keyframes numberPulse {
-
     0% {
         transform: scale(1);
     }
@@ -303,10 +270,8 @@ body {
 
     .panel h2 {
         font-size: clamp(150px, 22vw, 340px);
-
         font-weight: 1000;
         letter-spacing: 4px;
-
         margin-bottom: 10px;
 
         -webkit-text-stroke: 1.5px #000000;
@@ -314,7 +279,6 @@ body {
 
     .panel h2.usd-heading {
         font-size: clamp(75px, 11vw, 150px);
-
         letter-spacing: 3px;
 
         -webkit-text-stroke: 1px #000000;
@@ -326,7 +290,6 @@ body {
 
     .kpi-value {
         font-size: clamp(180px, 34vw, 440px);
-
         letter-spacing: 8px;
     }
 
@@ -335,15 +298,13 @@ body {
     }
 
     .zero-panel .kpi-row {
-        gap: 55px;
-
-        padding-left: 30px;
-        padding-right: 30px;
+        gap: 45px;
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .zero-panel .kpi-value {
         font-size: clamp(115px, 21vw, 280px);
-
         letter-spacing: 2px;
     }
 
@@ -360,10 +321,8 @@ body {
 
     .panel h2 {
         font-size: clamp(130px, 19vw, 300px);
-
         font-weight: 1000;
         letter-spacing: 4px;
-
         margin-bottom: 8px;
 
         -webkit-text-stroke: 1.5px #000000;
@@ -371,7 +330,6 @@ body {
 
     .panel h2.usd-heading {
         font-size: clamp(70px, 10vw, 140px);
-
         letter-spacing: 3px;
 
         -webkit-text-stroke: 1px #000000;
@@ -379,7 +337,6 @@ body {
 
     .kpi-value {
         font-size: clamp(180px, 30vw, 480px);
-
         line-height: 0.95;
     }
 
@@ -388,7 +345,7 @@ body {
     }
 
     .zero-panel .kpi-row {
-        gap: 60px;
+        gap: 45px;
     }
 
     .zero-panel .kpi-value {
@@ -408,10 +365,8 @@ body {
 
     .panel h2 {
         font-size: clamp(85px, 13vw, 180px);
-
         font-weight: 1000;
         letter-spacing: 3px;
-
         margin-bottom: 5px;
 
         -webkit-text-stroke: 1px #000000;
@@ -419,7 +374,6 @@ body {
 
     .panel h2.usd-heading {
         font-size: clamp(50px, 8vw, 100px);
-
         letter-spacing: 2px;
 
         -webkit-text-stroke: 0.8px #000000;
@@ -427,7 +381,6 @@ body {
 
     .kpi-value {
         font-size: clamp(130px, 25vw, 330px);
-
         letter-spacing: 5px;
     }
 
@@ -437,14 +390,12 @@ body {
 
     .zero-panel .kpi-row {
         gap: 40px;
-
         padding-left: 15px;
         padding-right: 15px;
     }
 
     .zero-panel .kpi-value {
         font-size: clamp(95px, 18vw, 225px);
-
         letter-spacing: 1px;
     }
 
