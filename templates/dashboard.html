@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,48 +13,31 @@
 
 <body>
 
-<header class="topbar">
-    <div class="brand-wrap">
-        <div class="brand">Fab.to.Lab</div>
-        <div class="subtitle">INVENTORY MONITORING SYSTEM</div>
-    </div>
+<main class="dashboard">
 
-    <div class="live">
-        <span id="liveDot" class="live-dot"></span>
-        <span id="connectionStatus">CONNECTING</span>
-    </div>
-</header>
-
-<main class="dashboard-grid">
-
-    <!-- PANEL 1: LOW STOCK -->
-    <section class="panel">
-        <h2>LOW STOCK</h2>
-        <ul id="lowStockRows" class="product-list">
-            <li>Loading products...</li>
-        </ul>
+    <!-- KPI 1: NEGATIVES -->
+    <section class="panel active">
+        <h2>NEGATIVES</h2>
+        <div class="kpi-value" id="negative-stock-count">--</div>
     </section>
 
-    <!-- PANEL 2: NEGATIVE STOCK -->
-    <section class="panel negative-panel">
-        <h2>NEGATIVE STOCK</h2>
-        <div id="negative-stock-count" class="negative-count">--</div>
+    <!-- KPI 2: NOT SOLD IN 1 YEAR -->
+    <section class="panel">
+        <h2>NOT SOLD IN 1 YEAR</h2>
+        <div class="kpi-value" id="not-sold-percentage">--%</div>
     </section>
 
-    <!-- PANEL 3: DEAD STOCK -->
+    <!-- KPI 3: AVERAGE DELIVERY TIME -->
     <section class="panel">
-        <h2>DEAD STOCK</h2>
-        <ul id="deadRows" class="product-list">
-            <li>Loading products...</li>
-        </ul>
+        <h2>AVERAGE DELIVERY TIME</h2>
+        <div class="kpi-value" id="average-delivery">--</div>
+        <div class="kpi-unit">HOURS</div>
     </section>
 
-    <!-- PANEL 4: HIGH SALES - OUT OF STOCK -->
+    <!-- KPI 4: SUCCESSFUL SALES -->
     <section class="panel">
-        <h2>HIGH SALES – OUT OF STOCK</h2>
-        <ul id="replenishRows" class="product-list">
-            <li>Loading products...</li>
-        </ul>
+        <h2>SUCCESSFUL SALES</h2>
+        <div class="kpi-value" id="successful-sales">--%</div>
     </section>
 
 </main>

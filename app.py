@@ -1,4 +1,3 @@
-
 import json
 import os
 from pathlib import Path
@@ -20,6 +19,7 @@ app = Flask(
     template_folder=str(BASE_DIR / "templates"),
     static_folder=str(BASE_DIR / "static")
 )
+
 app.config["TEMPLATES_AUTO_RELOAD"] = True
 app.jinja_env.auto_reload = True
 
@@ -27,11 +27,12 @@ API_URL = "https://www.fabtolab.com/stock_api/products.php"
 
 
 def load_products():
+
     api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
 
     if not api_key:
         raise RuntimeError(
-            "Fab.to.Lab API key is missing. Check your .env file."
+            "API key missing. Check the FABTOLAB_API_KEY entry in .env."
         )
 
     request = Request(
@@ -44,17 +45,39 @@ def load_products():
     )
 
     try:
-        with urlopen(request, timeout=45) as response:
-            response_data = response.read().decode("utf-8")
-            data = json.loads(response_data)
+
+        with urlopen(request, timeout=60) as response:
+
+            response_text = response.read().decode("utf-8")
+
+            try:
+                data = json.loads(response_text)
+
+            except json.JSONDecodeError as error:
+                raise RuntimeError(
+                    "OpenCart API returned invalid JSON."
+                ) from error
 
     except HTTPError as error:
+
         if error.code in (401, 403):
             raise RuntimeError(
                 f"API authentication failed ({error.code}). "
-                "Check the API key in .env and products.php."
+                "Check that the new PHP key and .env key match."
             )
-        raise
+
+        raise RuntimeError(
+            f"OpenCart API HTTP error: {error.code}"
+        ) from error
+
+    except URLError as error:
+
+        raise RuntimeError(
+            f"Could not connect to OpenCart API: {error.reason}"
+        ) from error
+
+    if not isinstance(data, dict):
+        raise RuntimeError("Unexpected API response format.")
 
     if not data.get("success"):
         raise RuntimeError(
@@ -62,7 +85,9 @@ def load_products():
         )
 
     if not isinstance(data.get("products"), list):
-        raise RuntimeError("API response does not contain a valid products list.")
+        raise RuntimeError(
+            "API response does not contain a valid products list."
+        )
 
     return data
 
@@ -74,12 +99,18 @@ def dashboard():
 
 @app.route("/api/products")
 def get_products():
+
     try:
+
         data = load_products()
+
         return jsonify(data)
 
-    except (HTTPError, URLError, RuntimeError, ValueError) as error:
-        app.logger.exception("Unable to fetch Fab.to.Lab products")
+    except (RuntimeError, HTTPError, URLError, ValueError) as error:
+
+        app.logger.exception(
+            "Unable to fetch live Fab.to.Lab OpenCart data"
+        )
 
         return jsonify({
             "success": False,
@@ -89,6 +120,7 @@ def get_products():
 
 @app.route("/api/health")
 def health():
+
     return jsonify({
         "status": "running",
         "application": "Fab.to.Lab Inventory Dashboard"
@@ -97,6 +129,7 @@ def health():
 
 @app.route("/api/check-key")
 def check_key():
+
     api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
 
     return jsonify({
@@ -107,8 +140,10 @@ def check_key():
 
 
 if __name__ == "__main__":
+
     print("Project folder:", BASE_DIR)
     print("Environment file exists:", ENV_FILE.exists())
+
     print(
         "API key status:",
         "FOUND" if os.getenv("FABTOLAB_API_KEY") else "MISSING"
