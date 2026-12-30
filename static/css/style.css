@@ -1,9 +1,9 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   SMOOTH ROTATION ANIMATION
+   CLEAN FADE ROTATION
    EXTRA LARGE KPI NUMBERS
-   EXTRA LARGE PERCENTAGES
+   BETTER NUMBER SPACING
 ========================================= */
 
 * {
@@ -25,14 +25,19 @@ body {
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* FULL SCREEN */
+/* =========================================
+   FULL SCREEN
+========================================= */
 
 .dashboard {
     position: relative;
+
     width: 100%;
     height: 100vh;
     height: 100dvh;
+
     padding: 2px;
+
     background: #ffffff;
     overflow: hidden;
 }
@@ -51,28 +56,21 @@ body {
     justify-content: center;
     align-items: center;
 
-    width: auto;
-    height: auto;
-
-    text-align: center;
-    padding: 2px;
+    padding: 5px;
     gap: 0;
 
     overflow: hidden;
 
     background: #ffffff;
+
     border: 4px solid #ff2020;
     border-radius: 10px;
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 
-    transform: translateX(45px) scale(0.97);
-
-    transition:
-        opacity 0.75s ease,
-        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0.75s;
+    transition: opacity 0.5s ease;
 }
 
 /* ACTIVE PANEL */
@@ -80,8 +78,7 @@ body {
 .panel.active {
     opacity: 1;
     visibility: visible;
-
-    transform: translateX(0) scale(1);
+    pointer-events: auto;
 
     z-index: 2;
 }
@@ -92,9 +89,11 @@ body {
 
 .panel h2 {
     width: 100%;
+
     margin-bottom: 15px;
 
     font-family: Arial Black, Arial, Helvetica, sans-serif;
+
     font-size: clamp(220px, 29vw, 550px);
     font-weight: 1000;
 
@@ -102,10 +101,14 @@ body {
     letter-spacing: 7px;
 
     text-align: center;
+
     color: #000000;
 
     -webkit-text-stroke: 2px #000000;
-    text-shadow: 1px 0 #000000, -1px 0 #000000;
+
+    text-shadow:
+        1px 0 #000000,
+        -1px 0 #000000;
 
     white-space: normal;
     overflow-wrap: anywhere;
@@ -123,6 +126,7 @@ body {
     line-height: 1.1;
 
     -webkit-text-stroke: 1.5px #000000;
+
     text-shadow: 1px 0 #000000;
 
     white-space: nowrap;
@@ -132,7 +136,7 @@ body {
 }
 
 /* =========================================
-   KPI NUMBER + PERCENTAGE ROW
+   KPI NUMBER ROW
 ========================================= */
 
 .kpi-row {
@@ -142,9 +146,11 @@ body {
     flex-direction: row;
 
     justify-content: center;
-    align-items: baseline;
+    align-items: center;
 
-    gap: clamp(12px, 2vw, 35px);
+    gap: 45px;
+
+    padding: 0 20px;
 
     white-space: nowrap;
     overflow: visible;
@@ -160,8 +166,8 @@ body {
     font-size: clamp(220px, 36vw, 650px);
     font-weight: 1000;
 
-    letter-spacing: 15px;
-    word-spacing: 15px;
+    letter-spacing: 12px;
+    word-spacing: 12px;
 
     line-height: 1.1;
 
@@ -169,14 +175,17 @@ body {
 
     -webkit-text-fill-color: #ff0000;
     -webkit-text-stroke: 0;
+
     text-shadow: none;
 
     text-align: center;
+
     white-space: nowrap;
 
     font-family: Arial Black, Arial, sans-serif;
 
-    animation: numberPulse 2.5s ease-in-out infinite;
+    animation: numberPulse 3s ease-in-out infinite;
+
     transform-origin: center center;
 
     flex: 0 1 auto;
@@ -194,12 +203,13 @@ body {
     font-size: clamp(100px, 12vw, 200px);
     font-weight: 1000;
 
-    letter-spacing: 3px;
+    letter-spacing: 2px;
 
     color: #ff0000 !important;
 
     -webkit-text-fill-color: #ff0000;
     -webkit-text-stroke: 0;
+
     text-shadow: none;
 
     white-space: nowrap;
@@ -208,28 +218,29 @@ body {
 }
 
 /* =========================================
-   0's TO BUY - FIT THE COMPLETE NUMBER
+   0's TO BUY
+   IMPROVED SPACING AND SIZE
 ========================================= */
 
 .zero-panel .kpi-row {
     width: 100%;
-    max-width: 100%;
 
-    padding: 0 12px;
+    gap: 70px;
 
-    gap: clamp(5px, 1vw, 18px);
+    padding-left: 35px;
+    padding-right: 35px;
 
     justify-content: center;
-    align-items: baseline;
+    align-items: center;
 }
 
 .zero-panel .kpi-value {
-    font-size: clamp(110px, 22vw, 380px);
+    font-size: clamp(100px, 20vw, 300px);
 
-    letter-spacing: 0;
-    word-spacing: 0;
+    letter-spacing: 2px;
+    word-spacing: 2px;
 
-    line-height: 1;
+    line-height: 1.1;
 
     flex: 0 1 auto;
     min-width: 0;
@@ -243,7 +254,9 @@ body {
     flex: 0 0 auto;
 }
 
-/* USD RATE */
+/* =========================================
+   USD RATE
+========================================= */
 
 .panel > .kpi-value {
     width: 100%;
@@ -254,12 +267,13 @@ body {
 ========================================= */
 
 @keyframes numberPulse {
+
     0% {
         transform: scale(1);
     }
 
     50% {
-        transform: scale(1.06);
+        transform: scale(1.035);
     }
 
     100% {
@@ -275,8 +289,10 @@ body {
 
     .panel h2 {
         font-size: clamp(150px, 22vw, 340px);
+
         font-weight: 1000;
         letter-spacing: 4px;
+
         margin-bottom: 10px;
 
         -webkit-text-stroke: 1.5px #000000;
@@ -284,33 +300,41 @@ body {
 
     .panel h2.usd-heading {
         font-size: clamp(75px, 11vw, 150px);
+
         letter-spacing: 3px;
 
         -webkit-text-stroke: 1px #000000;
     }
 
+    .kpi-row {
+        gap: 25px;
+    }
+
     .kpi-value {
         font-size: clamp(180px, 34vw, 440px);
-        letter-spacing: 12px;
-        word-spacing: 12px;
+
+        letter-spacing: 8px;
     }
 
     .kpi-percentage {
         font-size: clamp(75px, 10vw, 140px);
-        letter-spacing: 2px;
     }
 
-    .kpi-row {
-        gap: 15px;
+    .zero-panel .kpi-row {
+        gap: 45px;
+
+        padding-left: 25px;
+        padding-right: 25px;
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(100px, 21vw, 300px);
-        letter-spacing: 0;
+        font-size: clamp(95px, 18vw, 250px);
+
+        letter-spacing: 1px;
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(55px, 8vw, 100px);
+        font-size: clamp(55px, 7vw, 95px);
     }
 }
 
@@ -322,8 +346,10 @@ body {
 
     .panel h2 {
         font-size: clamp(130px, 19vw, 300px);
+
         font-weight: 1000;
         letter-spacing: 4px;
+
         margin-bottom: 8px;
 
         -webkit-text-stroke: 1.5px #000000;
@@ -331,6 +357,7 @@ body {
 
     .panel h2.usd-heading {
         font-size: clamp(70px, 10vw, 140px);
+
         letter-spacing: 3px;
 
         -webkit-text-stroke: 1px #000000;
@@ -338,22 +365,24 @@ body {
 
     .kpi-value {
         font-size: clamp(180px, 30vw, 480px);
-        letter-spacing: 12px;
-        word-spacing: 12px;
-        line-height: 0.9;
+
+        line-height: 0.95;
     }
 
     .kpi-percentage {
         font-size: clamp(70px, 9vw, 130px);
     }
 
+    .zero-panel .kpi-row {
+        gap: 50px;
+    }
+
     .zero-panel .kpi-value {
-        font-size: clamp(100px, 20vw, 320px);
-        letter-spacing: 0;
+        font-size: clamp(90px, 18vw, 240px);
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(55px, 7vw, 100px);
+        font-size: clamp(55px, 7vw, 95px);
     }
 }
 
@@ -365,8 +394,10 @@ body {
 
     .panel h2 {
         font-size: clamp(85px, 13vw, 180px);
+
         font-weight: 1000;
         letter-spacing: 3px;
+
         margin-bottom: 5px;
 
         -webkit-text-stroke: 1px #000000;
@@ -374,6 +405,7 @@ body {
 
     .panel h2.usd-heading {
         font-size: clamp(50px, 8vw, 100px);
+
         letter-spacing: 2px;
 
         -webkit-text-stroke: 0.8px #000000;
@@ -381,26 +413,29 @@ body {
 
     .kpi-value {
         font-size: clamp(130px, 25vw, 330px);
-        letter-spacing: 8px;
-        word-spacing: 8px;
+
+        letter-spacing: 5px;
     }
 
     .kpi-percentage {
         font-size: clamp(55px, 7vw, 95px);
-        letter-spacing: 0;
+    }
+
+    .zero-panel .kpi-row {
+        gap: 35px;
+
+        padding-left: 15px;
+        padding-right: 15px;
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(85px, 18vw, 240px);
+        font-size: clamp(80px, 16vw, 200px);
+
         letter-spacing: 0;
     }
 
     .zero-panel .kpi-percentage {
         font-size: clamp(45px, 6vw, 75px);
-    }
-
-    .kpi-row {
-        gap: 10px;
     }
 }
 
