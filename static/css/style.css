@@ -3,6 +3,7 @@
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
    SIMPLE PANEL ROTATION - NO ANIMATION
    EXTRA LARGE KPI NUMBERS
+   INCREASED 0's TO BUY TEXT AND NUMBER
    ORIGINAL PERCENTAGE POSITION
 ========================================= */
 
@@ -46,21 +47,16 @@ body {
 .panel {
     position: absolute;
     inset: 2px;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     padding: 5px;
     gap: 0;
-
     overflow: hidden;
     background: #ffffff;
-
     border: 4px solid #ff2020;
     border-radius: 10px;
-
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -80,23 +76,17 @@ body {
 .panel h2 {
     width: 100%;
     margin-bottom: 15px;
-
     font-family: Arial Black, Arial, Helvetica, sans-serif;
     font-size: clamp(220px, 29vw, 550px);
     font-weight: 1000;
-
     line-height: 1.05;
     letter-spacing: 7px;
     text-align: center;
-
     color: #000000;
-
     -webkit-text-stroke: 2px #000000;
-
     text-shadow:
         1px 0 #000000,
         -1px 0 #000000;
-
     white-space: normal;
     overflow-wrap: anywhere;
 }
@@ -105,19 +95,26 @@ body {
 
 .panel h2.usd-heading {
     width: 100%;
-
     font-size: clamp(100px, 15vw, 280px);
     font-weight: 1000;
-
     letter-spacing: 5px;
     line-height: 1.1;
-
     -webkit-text-stroke: 1.5px #000000;
     text-shadow: 1px 0 #000000;
-
     white-space: nowrap;
     overflow-wrap: normal;
+    margin-bottom: 15px;
+}
 
+/* =========================================
+   0's TO BUY HEADING - EXTRA LARGE
+========================================= */
+
+.zero-panel h2 {
+    font-size: clamp(260px, 34vw, 650px);
+    font-weight: 1000;
+    letter-spacing: 8px;
+    line-height: 1.05;
     margin-bottom: 15px;
 }
 
@@ -127,16 +124,12 @@ body {
 
 .kpi-row {
     width: 100%;
-
     display: flex;
     flex-direction: row;
-
     justify-content: center;
     align-items: center;
-
     gap: 45px;
     padding: 0 20px;
-
     white-space: nowrap;
     overflow: visible;
 }
@@ -147,28 +140,20 @@ body {
 
 .kpi-value {
     width: auto;
-
     font-size: clamp(220px, 36vw, 650px);
     font-weight: 1000;
-
     letter-spacing: 12px;
     word-spacing: 12px;
     line-height: 1.1;
-
     color: #ff0000 !important;
-
     -webkit-text-fill-color: #ff0000;
     -webkit-text-stroke: 0;
-
     text-shadow: none;
     text-align: center;
     white-space: nowrap;
-
     font-family: Arial Black, Arial, sans-serif;
-
     animation: numberPulse 3s ease-in-out infinite;
     transform-origin: center center;
-
     flex: 0 1 auto;
 }
 
@@ -178,61 +163,49 @@ body {
 
 .kpi-percentage {
     display: inline-block;
-
     font-family: Arial Black, Arial, sans-serif;
-
     font-size: clamp(100px, 12vw, 200px);
     font-weight: 1000;
-
     letter-spacing: 2px;
-
     color: #ff0000 !important;
-
     -webkit-text-fill-color: #ff0000;
     -webkit-text-stroke: 0;
-
     text-shadow: none;
     white-space: nowrap;
-
     flex: 0 0 auto;
 }
 
 /* =========================================
    0's TO BUY
-   LARGE NUMBER + ORIGINAL PERCENTAGE POSITION
+   EXTRA LARGE NUMBER AND HEADING
+   PERCENTAGE BESIDE NUMBER
 ========================================= */
 
 .zero-panel .kpi-row {
     width: 100%;
-
     display: flex;
     flex-direction: row;
-
     justify-content: center;
     align-items: center;
-
     gap: 45px;
-
     padding-left: 20px;
     padding-right: 20px;
 }
 
 .zero-panel .kpi-value {
-    font-size: clamp(125px, 23vw, 340px);
-
-    letter-spacing: 3px;
-    word-spacing: 3px;
+    font-size: clamp(180px, 28vw, 450px);
+    font-weight: 1000;
+    letter-spacing: 5px;
+    word-spacing: 5px;
     line-height: 1.1;
-
     flex: 0 1 auto;
     min-width: 0;
 }
 
 .zero-panel .kpi-percentage {
-    font-size: clamp(70px, 8.5vw, 140px);
-
-    letter-spacing: 1px;
-
+    font-size: clamp(90px, 11vw, 180px);
+    font-weight: 1000;
+    letter-spacing: 2px;
     flex: 0 0 auto;
 }
 
@@ -273,14 +246,12 @@ body {
         font-weight: 1000;
         letter-spacing: 4px;
         margin-bottom: 10px;
-
         -webkit-text-stroke: 1.5px #000000;
     }
 
     .panel h2.usd-heading {
         font-size: clamp(75px, 11vw, 150px);
         letter-spacing: 3px;
-
         -webkit-text-stroke: 1px #000000;
     }
 
@@ -297,6 +268,11 @@ body {
         font-size: clamp(75px, 10vw, 140px);
     }
 
+    .zero-panel h2 {
+        font-size: clamp(190px, 30vw, 430px);
+        letter-spacing: 5px;
+    }
+
     .zero-panel .kpi-row {
         gap: 45px;
         padding-left: 20px;
@@ -304,12 +280,12 @@ body {
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(115px, 21vw, 280px);
-        letter-spacing: 2px;
+        font-size: clamp(150px, 25vw, 350px);
+        letter-spacing: 3px;
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(60px, 7.5vw, 110px);
+        font-size: clamp(75px, 9vw, 145px);
     }
 }
 
@@ -324,14 +300,12 @@ body {
         font-weight: 1000;
         letter-spacing: 4px;
         margin-bottom: 8px;
-
         -webkit-text-stroke: 1.5px #000000;
     }
 
     .panel h2.usd-heading {
         font-size: clamp(70px, 10vw, 140px);
         letter-spacing: 3px;
-
         -webkit-text-stroke: 1px #000000;
     }
 
@@ -344,16 +318,21 @@ body {
         font-size: clamp(70px, 9vw, 130px);
     }
 
+    .zero-panel h2 {
+        font-size: clamp(180px, 28vw, 400px);
+        letter-spacing: 5px;
+    }
+
     .zero-panel .kpi-row {
         gap: 45px;
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(110px, 20vw, 270px);
+        font-size: clamp(145px, 24vw, 330px);
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(60px, 7.5vw, 110px);
+        font-size: clamp(75px, 9vw, 140px);
     }
 }
 
@@ -368,14 +347,12 @@ body {
         font-weight: 1000;
         letter-spacing: 3px;
         margin-bottom: 5px;
-
         -webkit-text-stroke: 1px #000000;
     }
 
     .panel h2.usd-heading {
         font-size: clamp(50px, 8vw, 100px);
         letter-spacing: 2px;
-
         -webkit-text-stroke: 0.8px #000000;
     }
 
@@ -388,6 +365,11 @@ body {
         font-size: clamp(55px, 7vw, 95px);
     }
 
+    .zero-panel h2 {
+        font-size: clamp(120px, 20vw, 250px);
+        letter-spacing: 3px;
+    }
+
     .zero-panel .kpi-row {
         gap: 40px;
         padding-left: 15px;
@@ -395,12 +377,12 @@ body {
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(95px, 18vw, 225px);
+        font-size: clamp(115px, 20vw, 250px);
         letter-spacing: 1px;
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(48px, 6.5vw, 80px);
+        font-size: clamp(55px, 7vw, 100px);
     }
 }
 
