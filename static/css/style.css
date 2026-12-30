@@ -3,7 +3,7 @@
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
    CLEAN FADE ROTATION
    EXTRA LARGE KPI NUMBERS
-   BETTER NUMBER SPACING
+   IMPROVED 0's TO BUY SPACING
 ========================================= */
 
 * {
@@ -219,26 +219,29 @@ body {
 
 /* =========================================
    0's TO BUY
-   IMPROVED SPACING AND SIZE
+   LARGER NUMBER + MORE SPACING
 ========================================= */
 
 .zero-panel .kpi-row {
     width: 100%;
 
-    gap: 70px;
-
-    padding-left: 35px;
-    padding-right: 35px;
+    display: flex;
+    flex-direction: row;
 
     justify-content: center;
     align-items: center;
+
+    gap: 85px;
+
+    padding-left: 40px;
+    padding-right: 40px;
 }
 
 .zero-panel .kpi-value {
-    font-size: clamp(100px, 20vw, 300px);
+    font-size: clamp(125px, 23vw, 340px);
 
-    letter-spacing: 2px;
-    word-spacing: 2px;
+    letter-spacing: 3px;
+    word-spacing: 3px;
 
     line-height: 1.1;
 
@@ -247,7 +250,7 @@ body {
 }
 
 .zero-panel .kpi-percentage {
-    font-size: clamp(65px, 8vw, 130px);
+    font-size: clamp(70px, 8.5vw, 140px);
 
     letter-spacing: 1px;
 
@@ -321,20 +324,20 @@ body {
     }
 
     .zero-panel .kpi-row {
-        gap: 45px;
+        gap: 55px;
 
-        padding-left: 25px;
-        padding-right: 25px;
+        padding-left: 30px;
+        padding-right: 30px;
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(95px, 18vw, 250px);
+        font-size: clamp(115px, 21vw, 280px);
 
-        letter-spacing: 1px;
+        letter-spacing: 2px;
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(55px, 7vw, 95px);
+        font-size: clamp(60px, 7.5vw, 110px);
     }
 }
 
@@ -374,15 +377,15 @@ body {
     }
 
     .zero-panel .kpi-row {
-        gap: 50px;
+        gap: 60px;
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(90px, 18vw, 240px);
+        font-size: clamp(110px, 20vw, 270px);
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(55px, 7vw, 95px);
+        font-size: clamp(60px, 7.5vw, 110px);
     }
 }
 
@@ -422,20 +425,20 @@ body {
     }
 
     .zero-panel .kpi-row {
-        gap: 35px;
+        gap: 40px;
 
         padding-left: 15px;
         padding-right: 15px;
     }
 
     .zero-panel .kpi-value {
-        font-size: clamp(80px, 16vw, 200px);
+        font-size: clamp(95px, 18vw, 225px);
 
-        letter-spacing: 0;
+        letter-spacing: 1px;
     }
 
     .zero-panel .kpi-percentage {
-        font-size: clamp(45px, 6vw, 75px);
+        font-size: clamp(48px, 6.5vw, 80px);
     }
 }
 
