@@ -1,3 +1,4 @@
+
 import json
 import os
 from pathlib import Path
@@ -5,9 +6,13 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, make_response
 from dotenv import load_dotenv
 
+
+# ============================================================
+# 1. PROJECT CONFIGURATION
+# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent
 ENV_FILE = BASE_DIR / ".env"
@@ -25,14 +30,23 @@ app.jinja_env.auto_reload = True
 
 API_URL = "https://www.fabtolab.com/stock_api/products.php"
 
+API_TIMEOUT = 60
+
+
+# ============================================================
+# 2. FETCH LIVE DATA FROM OPENCART PHP API
+# ============================================================
 
 def load_products():
+
+    # Reload environment file to pick up any updated API key.
+    load_dotenv(dotenv_path=ENV_FILE, override=True)
 
     api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
 
     if not api_key:
         raise RuntimeError(
-            "API key missing. Check the FABTOLAB_API_KEY entry in .env."
+            "API key missing. Check FABTOLAB_API_KEY in .env."
         )
 
     request = Request(
@@ -40,13 +54,16 @@ def load_products():
         headers={
             "X-API-Key": api_key,
             "Accept": "application/json",
-            "User-Agent": "FabtoLab-Inventory-Dashboard/1.0"
-        }
+            "User-Agent": "FabtoLab-Inventory-Dashboard/1.0",
+            "Cache-Control": "no-cache",
+            "Pragma": "no-cache"
+        },
+        method="GET"
     )
 
     try:
 
-        with urlopen(request, timeout=60) as response:
+        with urlopen(request, timeout=API_TIMEOUT) as response:
 
             response_text = response.read().decode("utf-8")
 
@@ -63,8 +80,8 @@ def load_products():
         if error.code in (401, 403):
             raise RuntimeError(
                 f"API authentication failed ({error.code}). "
-                "Check that the new PHP key and .env key match."
-            )
+                "Check that the PHP API key and .env key match."
+            ) from error
 
         raise RuntimeError(
             f"OpenCart API HTTP error: {error.code}"
@@ -76,12 +93,27 @@ def load_products():
             f"Could not connect to OpenCart API: {error.reason}"
         ) from error
 
+    except TimeoutError as error:
+
+        raise RuntimeError(
+            "OpenCart API request timed out."
+        ) from error
+
+    # --------------------------------------------------------
+    # VALIDATE API RESPONSE
+    # --------------------------------------------------------
+
     if not isinstance(data, dict):
-        raise RuntimeError("Unexpected API response format.")
+        raise RuntimeError(
+            "Unexpected API response format."
+        )
 
     if not data.get("success"):
         raise RuntimeError(
-            data.get("error", "OpenCart API returned an unsuccessful response.")
+            data.get(
+                "error",
+                "OpenCart API returned an unsuccessful response."
+            )
         )
 
     if not isinstance(data.get("products"), list):
@@ -89,24 +121,80 @@ def load_products():
             "API response does not contain a valid products list."
         )
 
+    if not isinstance(data.get("kpis"), dict):
+        raise RuntimeError(
+            "API response does not contain valid KPI information."
+        )
+
+    # --------------------------------------------------------
+    # VERIFY UPDATED NEGATIVE STOCK KPI
+    # --------------------------------------------------------
+
+    kpis = data["kpis"]
+
+    if "negative_stock_count" not in kpis:
+        raise RuntimeError(
+            "Updated negative_stock_count is missing from PHP API."
+        )
+
+    # --------------------------------------------------------
+    # LOG LIVE API INFORMATION
+    # --------------------------------------------------------
+
+    app.logger.info(
+        "Live OpenCart API loaded: Products=%s, Negative Stock=%s",
+        data.get("total_products", 0),
+        kpis.get("negative_stock_count", 0)
+    )
+
     return data
 
 
+# ============================================================
+# 3. DASHBOARD
+# ============================================================
+
 @app.route("/")
 def dashboard():
-    return render_template("dashboard.html")
 
+    response = make_response(
+        render_template("dashboard.html")
+    )
+
+    response.headers["Cache-Control"] = (
+        "no-store, no-cache, must-revalidate, max-age=0"
+    )
+
+    response.headers["Pragma"] = "no-cache"
+    response.headers["Expires"] = "0"
+
+    return response
+
+
+# ============================================================
+# 4. LIVE PRODUCTS API
+# ============================================================
 
 @app.route("/api/products")
 def get_products():
 
     try:
 
+        # Always fetch fresh data from PHP.
         data = load_products()
 
-        return jsonify(data)
+        response = jsonify(data)
 
-    except (RuntimeError, HTTPError, URLError, ValueError) as error:
+        response.headers["Cache-Control"] = (
+            "no-store, no-cache, must-revalidate, max-age=0"
+        )
+
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+
+        return response
+
+    except Exception as error:
 
         app.logger.exception(
             "Unable to fetch live Fab.to.Lab OpenCart data"
@@ -118,6 +206,10 @@ def get_products():
         }), 502
 
 
+# ============================================================
+# 5. HEALTH CHECK
+# ============================================================
+
 @app.route("/api/health")
 def health():
 
@@ -127,10 +219,17 @@ def health():
     })
 
 
+# ============================================================
+# 6. API KEY CHECK
+# ============================================================
+
 @app.route("/api/check-key")
 def check_key():
 
-    api_key = os.getenv("FABTOLAB_API_KEY", "").strip()
+    api_key = os.getenv(
+        "FABTOLAB_API_KEY",
+        ""
+    ).strip()
 
     return jsonify({
         "env_file_exists": ENV_FILE.exists(),
@@ -139,7 +238,15 @@ def check_key():
     })
 
 
+# ============================================================
+# 7. RUN APPLICATION
+# ============================================================
+
 if __name__ == "__main__":
+
+    print("==========================================")
+    print("FAB.TO.LAB INVENTORY MONITORING SYSTEM")
+    print("==========================================")
 
     print("Project folder:", BASE_DIR)
     print("Environment file exists:", ENV_FILE.exists())
@@ -148,6 +255,8 @@ if __name__ == "__main__":
         "API key status:",
         "FOUND" if os.getenv("FABTOLAB_API_KEY") else "MISSING"
     )
+
+    print("OpenCart API:", API_URL)
 
     app.run(
         host="127.0.0.1",

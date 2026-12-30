@@ -8,7 +8,7 @@ const SLIDE_INTERVAL_MS = 5000;
 
 let currentPanel = 0;
 let rotationTimer = null;
-
+let refreshTimer = null;
 
 /* =========================================
    HELPERS
@@ -19,132 +19,27 @@ function byId(id) {
 }
 
 function number(value) {
-
-    if (
-        value === null ||
-        value === undefined ||
-        value === ""
-    ) {
+    if (value === null || value === undefined || value === "") {
         return 0;
     }
 
     const parsed = Number(value);
-
     return Number.isFinite(parsed) ? parsed : 0;
 }
 
 function formatNumber(value) {
-
-    return Math.round(value).toLocaleString("en-IN");
-
+    return Math.round(number(value)).toLocaleString("en-IN");
 }
 
 function formatDecimal(value) {
-
-    return Number(value).toLocaleString("en-IN", {
-        minimumFractionDigits: 1,
-        maximumFractionDigits: 1
+    return number(value).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
     });
-
 }
 
-
 /* =========================================
-   KPI 1: NEGATIVES
-========================================= */
-
-function calculateNegativeStock(products) {
-
-    const negativeProducts = products.filter(product => {
-
-        return number(product.stored_quantity) < 0;
-
-    });
-
-    const count = negativeProducts.length;
-
-    byId("negative-stock-count").textContent =
-        formatNumber(count);
-
-    console.log("Negative stock products:", count);
-
-}
-
-
-/* =========================================
-   KPI 2: NOT SOLD IN LAST 365 DAYS
-
-   Uses actual API field:
-   units_sold_365d
-
-   Percentage =
-   Products with zero sales in 365 days
-   / Total active products * 100
-========================================= */
-
-function calculateNotSold(products) {
-
-    if (!products || products.length === 0) {
-
-        byId("not-sold-percentage").textContent = "--%";
-
-        return;
-
-    }
-
-    // Check that the API supplies the 365-day field.
-    const has365DayData = products.every(product => {
-
-        return (
-            product.units_sold_365d !== null &&
-            product.units_sold_365d !== undefined &&
-            product.units_sold_365d !== ""
-        );
-
-    });
-
-    if (!has365DayData) {
-
-        console.error(
-            "Missing units_sold_365d in API response."
-        );
-
-        byId("not-sold-percentage").textContent = "--%";
-
-        return;
-
-    }
-
-    // Products with no sales during the last 365 days.
-    const notSoldProducts = products.filter(product => {
-
-        return number(product.units_sold_365d) === 0;
-
-    });
-
-    const totalProducts = products.length;
-
-    const notSoldCount = notSoldProducts.length;
-
-    const percentage =
-        (notSoldCount / totalProducts) * 100;
-
-    byId("not-sold-percentage").textContent =
-        formatDecimal(percentage) + "%";
-
-    console.log("365-day sales analysis:");
-    console.log("Total active products:", totalProducts);
-    console.log("Not sold in last 365 days:", notSoldCount);
-    console.log("Sold in last 365 days:",
-        totalProducts - notSoldCount);
-    console.log("Not sold percentage:",
-        formatDecimal(percentage) + "%");
-
-}
-
-
-/* =========================================
-   READ KPI VALUES FROM API
+   API KPI READER
 ========================================= */
 
 function getApiMetric(data, names) {
@@ -168,45 +63,98 @@ function getApiMetric(data, names) {
                 source[name] !== null &&
                 source[name] !== ""
             ) {
-
                 return source[name];
-
             }
-
         }
-
     }
 
     return null;
-
 }
-
 
 /* =========================================
-   KPI 3: AVERAGE DELIVERY TIME
+   KPI 1: NEGATIVES
 ========================================= */
 
-function renderAverageDelivery(data) {
+function calculateNegativeStock(data) {
 
-    const value = getApiMetric(data, [
-        "average_delivery_hours",
-        "avg_delivery_hours",
-        "average_delivery_time"
+    const count = getApiMetric(data, [
+        "negative_stock_count"
     ]);
 
-    if (value === null) {
-
-        byId("average-delivery").textContent = "--";
-
+    if (count === null) {
+        byId("negative-stock-count").textContent = "--";
         return;
-
     }
 
-    byId("average-delivery").textContent =
-        formatDecimal(number(value));
-
+    byId("negative-stock-count").textContent =
+        formatNumber(count);
 }
 
+/* =========================================
+   KPI 2: 0's TO BUY
+========================================= */
+
+function calculateZeroToBuy(products) {
+
+    if (!Array.isArray(products)) {
+        byId("zero-to-buy-count").textContent = "--";
+        return;
+    }
+
+    const zeroToBuyProducts = products.filter(product => {
+
+        const productId = number(product.product_id);
+        const storedQuantity = number(product.stored_quantity);
+        const actualStock = number(product.actual_stock);
+
+        return (
+            productId !== 478 &&
+            storedQuantity !== 0 &&
+            storedQuantity !== 10000 &&
+            actualStock === 0
+        );
+
+    });
+
+    byId("zero-to-buy-count").textContent =
+        formatNumber(zeroToBuyProducts.length);
+
+    console.log("0's TO BUY:", zeroToBuyProducts.length);
+}
+
+/* =========================================
+   KPI 3: TODAY'S USD RATE
+========================================= */
+
+function renderUsdRate(data) {
+
+    const rate = getApiMetric(data, [
+        "usd_inr_rate"
+    ]);
+
+    if (rate === null || number(rate) <= 0) {
+
+        byId("usd-inr-rate").textContent = "--";
+        return;
+    }
+
+    byId("usd-inr-rate").textContent =
+        "₹" + formatDecimal(rate);
+
+    const updatedAt = getApiMetric(data, [
+        "usd_inr_updated_at"
+    ]);
+
+    if (updatedAt) {
+        byId("usd-rate-updated").textContent =
+            "Last updated: " + updatedAt;
+    } else {
+        byId("usd-rate-updated").textContent =
+            "USD / INR";
+    }
+
+    console.log("USD to INR rate:", rate);
+}
 
 /* =========================================
    KPI 4: SUCCESSFUL SALES
@@ -223,16 +171,12 @@ function renderSuccessfulSales(data) {
     if (value === null) {
 
         byId("successful-sales").textContent = "--%";
-
         return;
-
     }
 
     byId("successful-sales").textContent =
-        formatDecimal(number(value)) + "%";
-
+        formatDecimal(value) + "%";
 }
-
 
 /* =========================================
    UPDATE ALL KPI DATA
@@ -240,22 +184,24 @@ function renderSuccessfulSales(data) {
 
 function updateDashboard(data) {
 
-    const products = data.products;
+    if (!data || !Array.isArray(data.products)) {
+        throw new Error("Invalid API response.");
+    }
 
-    calculateNegativeStock(products);
+    calculateNegativeStock(data);
 
-    calculateNotSold(products);
+    calculateZeroToBuy(data.products);
 
-    renderAverageDelivery(data);
+    renderUsdRate(data);
 
     renderSuccessfulSales(data);
 
+    console.log("Dashboard updated:", new Date().toLocaleString());
 }
 
-
 /* =========================================
-   FULL SCREEN ROTATION
-   CHANGE EVERY 5 SECONDS
+   PANEL ROTATION
+   EVERY 5 SECONDS
 ========================================= */
 
 function initializeRotation() {
@@ -265,9 +211,7 @@ function initializeRotation() {
     if (panels.length === 0) return;
 
     panels.forEach((panel, index) => {
-
         panel.classList.toggle("active", index === 0);
-
     });
 
     currentPanel = 0;
@@ -283,17 +227,13 @@ function initializeRotation() {
         currentPanel++;
 
         if (currentPanel >= panels.length) {
-
             currentPanel = 0;
-
         }
 
         panels[currentPanel].classList.add("active");
 
     }, SLIDE_INTERVAL_MS);
-
 }
-
 
 /* =========================================
    FETCH DATA FROM FLASK API
@@ -303,17 +243,23 @@ async function loadDashboard() {
 
     try {
 
-        const response = await fetch("/api/products", {
-            method: "GET",
-            cache: "no-store"
-        });
+        const response = await fetch(
+            "/api/products?_=" + Date.now(),
+            {
+                method: "GET",
+                cache: "no-store",
+                headers: {
+                    "Accept": "application/json",
+                    "Cache-Control": "no-cache",
+                    "Pragma": "no-cache"
+                }
+            }
+        );
 
         if (!response.ok) {
-
             throw new Error(
                 "Flask API returned HTTP " + response.status
             );
-
         }
 
         const data = await response.json();
@@ -322,33 +268,19 @@ async function loadDashboard() {
             !data.success ||
             !Array.isArray(data.products)
         ) {
-
-            throw new Error("Invalid API response");
-
+            throw new Error("Invalid API response.");
         }
 
         updateDashboard(data);
 
-        console.log(
-            "Dashboard successfully updated:",
-            data.products.length,
-            "products"
-        );
-
     } catch (error) {
 
-        console.error(
-            "Dashboard loading error:",
-            error
-        );
-
+        console.error("Dashboard loading error:", error);
     }
-
 }
 
-
 /* =========================================
-   INITIALIZE DASHBOARD
+   INITIALIZE
 ========================================= */
 
 function initializeDashboard() {
@@ -357,17 +289,15 @@ function initializeDashboard() {
 
     initializeRotation();
 
-    setInterval(
+    if (refreshTimer !== null) {
+        clearInterval(refreshTimer);
+    }
+
+    refreshTimer = setInterval(
         loadDashboard,
         REFRESH_INTERVAL_MS
     );
-
 }
-
-
-/* =========================================
-   START
-========================================= */
 
 if (document.readyState === "loading") {
 
@@ -379,5 +309,4 @@ if (document.readyState === "loading") {
 } else {
 
     initializeDashboard();
-
 }
