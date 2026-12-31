@@ -1,9 +1,10 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   SIMPLE PANEL ROTATION - NO ANIMATION
+   SIMPLE PANEL ROTATION - NO PANEL ANIMATION
    EXTRA LARGE KPI NUMBERS
-   INCREASED 0's TO BUY TEXT AND NUMBER
+   REDUCED 0's TO BUY HEADING SIZE
+   LARGE PERCENTAGE TEXT
    ORIGINAL PERCENTAGE POSITION
 ========================================= */
 
@@ -41,7 +42,7 @@ body {
 }
 
 /* =========================================
-   KPI PANEL - NO PANEL ANIMATION
+   KPI PANEL - SIMPLE ROTATION
 ========================================= */
 
 .panel {
@@ -107,13 +108,13 @@ body {
 }
 
 /* =========================================
-   0's TO BUY HEADING - EXTRA LARGE
+   0's TO BUY HEADING - REDUCED SIZE
 ========================================= */
 
 .zero-panel h2 {
-    font-size: clamp(260px, 34vw, 650px);
+    font-size: clamp(180px, 24vw, 420px);
     font-weight: 1000;
-    letter-spacing: 8px;
+    letter-spacing: 5px;
     line-height: 1.05;
     margin-bottom: 15px;
 }
@@ -158,7 +159,7 @@ body {
 }
 
 /* =========================================
-   PERCENTAGE - ORIGINAL POSITION AND SIZE
+   PERCENTAGE - LARGE TEXT
 ========================================= */
 
 .kpi-percentage {
@@ -177,8 +178,7 @@ body {
 
 /* =========================================
    0's TO BUY
-   EXTRA LARGE NUMBER AND HEADING
-   PERCENTAGE BESIDE NUMBER
+   NUMBER AND PERCENTAGE
 ========================================= */
 
 .zero-panel .kpi-row {
@@ -269,8 +269,8 @@ body {
     }
 
     .zero-panel h2 {
-        font-size: clamp(190px, 30vw, 430px);
-        letter-spacing: 5px;
+        font-size: clamp(140px, 20vw, 280px);
+        letter-spacing: 3px;
     }
 
     .zero-panel .kpi-row {
@@ -319,8 +319,8 @@ body {
     }
 
     .zero-panel h2 {
-        font-size: clamp(180px, 28vw, 400px);
-        letter-spacing: 5px;
+        font-size: clamp(130px, 19vw, 260px);
+        letter-spacing: 3px;
     }
 
     .zero-panel .kpi-row {
@@ -366,8 +366,8 @@ body {
     }
 
     .zero-panel h2 {
-        font-size: clamp(120px, 20vw, 250px);
-        letter-spacing: 3px;
+        font-size: clamp(90px, 15vw, 180px);
+        letter-spacing: 2px;
     }
 
     .zero-panel .kpi-row {
