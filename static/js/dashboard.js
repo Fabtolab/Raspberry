@@ -1,7 +1,8 @@
-
 /* =========================================
    FAB.TO.LAB KPI MONITORING SYSTEM
-   3-SECOND INTRO IMAGE
+   CONTINUOUS IMAGE + KPI ROTATION
+   IMAGE: 3 SECONDS
+   KPI PANELS: 5 SECONDS EACH
    LETTER-BY-LETTER HEADING ANIMATION
    LOW-END DISPLAY OPTIMIZED
 ========================================= */
@@ -12,7 +13,7 @@ const INTRO_DURATION_MS = 3000;
 
 const LETTER_DELAY_MS = 45;
 
-let currentPanel = 0;
+let currentPanel = -1;
 let rotationTimer = null;
 let refreshTimer = null;
 
@@ -275,88 +276,98 @@ function clearDashboard() {
 
 
 /* =========================================
-   ACTIVATE DASHBOARD PANEL
+   SHOW NEXT SCREEN
+   IMAGE + THREE KPI PANELS
 ========================================= */
 
-function activatePanel(panels, nextIndex) {
-    panels[currentPanel].classList.remove("active");
+function showNextScreen() {
 
-    currentPanel = nextIndex;
+    const panels = document.querySelectorAll(".panel");
+    const introScreen = byId("intro-screen");
 
+    // Hide all KPI panels.
+    panels.forEach(panel => {
+        panel.classList.remove("active");
+    });
+
+    // Hide intro image.
+    if (introScreen) {
+        introScreen.classList.remove("active");
+    }
+
+    currentPanel++;
+
+    // After the last KPI, show intro image again.
+    if (currentPanel >= panels.length) {
+
+        currentPanel = -1;
+
+        if (introScreen) {
+            introScreen.classList.add("active");
+        }
+
+        console.log("Showing Fab.to.Lab intro image.");
+
+        rotationTimer = setTimeout(
+            showNextScreen,
+            INTRO_DURATION_MS
+        );
+
+        return;
+    }
+
+    // Show the next KPI panel.
     const nextPanel = panels[currentPanel];
 
     nextPanel.classList.add("active");
 
+    // Replay heading animation.
     restartHeadingAnimation(nextPanel);
+
+    console.log("Showing KPI panel:", currentPanel + 1);
+
+    // Move to next screen after 5 seconds.
+    rotationTimer = setTimeout(
+        showNextScreen,
+        SLIDE_INTERVAL_MS
+    );
 }
 
 
 /* =========================================
-   DASHBOARD ROTATION
-   EVERY 5 SECONDS
+   INITIALIZE CONTINUOUS ROTATION
 ========================================= */
 
 function initializeRotation() {
+
     const panels = document.querySelectorAll(".panel");
 
     if (panels.length === 0) {
         return;
     }
 
+    // Prepare all headings once.
     panels.forEach(panel => {
         prepareHeadingAnimation(panel);
         panel.classList.remove("active");
     });
 
-    currentPanel = 0;
-
-    panels[currentPanel].classList.add("active");
-
-    restartHeadingAnimation(panels[currentPanel]);
-
-    if (rotationTimer !== null) {
-        clearInterval(rotationTimer);
-    }
-
-    rotationTimer = setInterval(() => {
-        let nextIndex = currentPanel + 1;
-
-        if (nextIndex >= panels.length) {
-            nextIndex = 0;
-        }
-
-        activatePanel(panels, nextIndex);
-
-    }, SLIDE_INTERVAL_MS);
-}
-
-
-/* =========================================
-   INTRO IMAGE
-   SHOW FOR 3 SECONDS
-========================================= */
-
-function startIntroScreen() {
+    // Hide intro image before starting.
     const introScreen = byId("intro-screen");
 
-    if (!introScreen) {
-        initializeRotation();
-        return;
+    if (introScreen) {
+        introScreen.classList.remove("active");
     }
 
-    // Display the intro image first.
-    introScreen.classList.add("active");
+    // Reset rotation.
+    currentPanel = -1;
 
-    // Hide the image after 3 seconds.
-    setTimeout(() => {
-        introScreen.classList.remove("active");
+    if (rotationTimer !== null) {
+        clearTimeout(rotationTimer);
+    }
 
-        // Start KPI panel rotation.
-        initializeRotation();
-
-        console.log("Intro image finished. Dashboard started.");
-
-    }, INTRO_DURATION_MS);
+    // Start with intro image.
+    showNextScreen();
 }
 
 
@@ -403,10 +414,11 @@ async function loadDashboard() {
 ========================================= */
 
 function initializeDashboard() {
-    // Load KPI data while the intro image is displayed.
+
+    // Load KPI data.
     loadDashboard();
 
-    // Refresh KPI data every 60 seconds.
+    // Refresh data every 60 seconds.
     if (refreshTimer !== null) {
         clearInterval(refreshTimer);
     }
@@ -416,8 +428,8 @@ function initializeDashboard() {
         REFRESH_INTERVAL_MS
     );
 
-    // Show image for 3 seconds, then start KPI rotation.
-    startIntroScreen();
+    // Start continuous image + KPI rotation.
+    initializeRotation();
 }
 
 
@@ -426,11 +438,15 @@ function initializeDashboard() {
 ========================================= */
 
 if (document.readyState === "loading") {
+
     document.addEventListener(
         "DOMContentLoaded",
         initializeDashboard,
         { once: true }
     );
+
 } else {
+
     initializeDashboard();
+
 }
