@@ -1,13 +1,14 @@
 
 /* =========================================
    FAB.TO.LAB KPI MONITORING SYSTEM
-   LOW-END DISPLAY OPTIMIZED
+   3-SECOND INTRO IMAGE
    LETTER-BY-LETTER HEADING ANIMATION
-   SMOOTH DASHBOARD ROTATION
+   LOW-END DISPLAY OPTIMIZED
 ========================================= */
 
 const REFRESH_INTERVAL_MS = 60000;
 const SLIDE_INTERVAL_MS = 5000;
+const INTRO_DURATION_MS = 3000;
 
 const LETTER_DELAY_MS = 45;
 
@@ -25,7 +26,6 @@ function byId(id) {
 }
 
 function number(value) {
-
     if (
         value === null ||
         value === undefined ||
@@ -40,12 +40,10 @@ function number(value) {
 }
 
 function formatNumber(value) {
-
     return Math.round(number(value)).toLocaleString("en-IN");
 }
 
 function formatDecimal(value) {
-
     return number(value).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
@@ -58,7 +56,6 @@ function formatDecimal(value) {
 ========================================= */
 
 function prepareHeadingAnimation(panel) {
-
     const heading = panel.querySelector("h2");
 
     if (!heading || heading.dataset.animationReady === "true") {
@@ -72,7 +69,6 @@ function prepareHeadingAnimation(panel) {
     const fragment = document.createDocumentFragment();
 
     [...headingText].forEach((character, index) => {
-
         const letter = document.createElement("span");
 
         letter.className = "letter";
@@ -86,7 +82,6 @@ function prepareHeadingAnimation(panel) {
         );
 
         fragment.appendChild(letter);
-
     });
 
     heading.appendChild(fragment);
@@ -97,11 +92,9 @@ function prepareHeadingAnimation(panel) {
 
 /* =========================================
    RESTART HEADING ANIMATION
-   ONLY WHEN PANEL BECOMES ACTIVE
 ========================================= */
 
 function restartHeadingAnimation(panel) {
-
     const heading = panel.querySelector("h2");
 
     if (!heading) {
@@ -111,18 +104,13 @@ function restartHeadingAnimation(panel) {
     const letters = heading.querySelectorAll(".letter");
 
     letters.forEach(letter => {
-
         letter.style.animation = "none";
-
     });
 
-    // Restart animation once per heading.
     void heading.offsetWidth;
 
     letters.forEach(letter => {
-
         letter.style.animation = "";
-
     });
 }
 
@@ -132,7 +120,6 @@ function restartHeadingAnimation(panel) {
 ========================================= */
 
 function calculatePercentage(count, totalProducts) {
-
     if (totalProducts <= 0) {
         return 0;
     }
@@ -141,7 +128,6 @@ function calculatePercentage(count, totalProducts) {
 }
 
 function formatPercentage(value) {
-
     return number(value).toFixed(2) + "%";
 }
 
@@ -151,7 +137,6 @@ function formatPercentage(value) {
 ========================================= */
 
 function validateApiData(data) {
-
     if (!data || typeof data !== "object") {
         throw new Error("Invalid API response.");
     }
@@ -187,7 +172,6 @@ function validateApiData(data) {
 ========================================= */
 
 function renderNegativeStock(data) {
-
     const count = number(data.kpis.negative_stock_count);
 
     const totalProducts = number(data.total_products);
@@ -204,11 +188,7 @@ function renderNegativeStock(data) {
         "(" + formatPercentage(percentage) + ")";
 
     console.log("Negative SKUs:", count);
-
-    console.log(
-        "Negative percentage:",
-        formatPercentage(percentage)
-    );
+    console.log("Negative percentage:", formatPercentage(percentage));
 }
 
 
@@ -218,20 +198,17 @@ function renderNegativeStock(data) {
 ========================================= */
 
 function renderZeroToBuy(data) {
-
     const products = data.products;
 
     const totalProducts = number(data.total_products);
 
     const zeroToBuyProducts = products.filter(product => {
-
         const storedQuantity = number(product.stored_quantity);
 
         return (
             storedQuantity === 0 ||
             storedQuantity === 1000
         );
-
     });
 
     const count = zeroToBuyProducts.length;
@@ -248,11 +225,7 @@ function renderZeroToBuy(data) {
         "(" + formatPercentage(percentage) + ")";
 
     console.log("0's TO BUY:", count);
-
-    console.log(
-        "0's TO BUY percentage:",
-        formatPercentage(percentage)
-    );
+    console.log("0's TO BUY percentage:", formatPercentage(percentage));
 }
 
 
@@ -261,7 +234,6 @@ function renderZeroToBuy(data) {
 ========================================= */
 
 function renderUsdRate(data) {
-
     const rate = number(data.kpis.usd_inr_rate);
 
     byId("usd-inr-rate").textContent =
@@ -276,21 +248,14 @@ function renderUsdRate(data) {
 ========================================= */
 
 function updateDashboard(data) {
-
     validateApiData(data);
 
     renderNegativeStock(data);
-
     renderZeroToBuy(data);
-
     renderUsdRate(data);
 
     console.log("Dashboard updated.");
-
-    console.log(
-        "Total active products:",
-        data.total_products
-    );
+    console.log("Total active products:", data.total_products);
 }
 
 
@@ -299,13 +264,10 @@ function updateDashboard(data) {
 ========================================= */
 
 function clearDashboard() {
-
     byId("negative-stock-count").textContent = "--";
-
     byId("negative-stock-percentage").textContent = "(--%)";
 
     byId("zero-to-buy-count").textContent = "--";
-
     byId("zero-to-buy-percentage").textContent = "(--%)";
 
     byId("usd-inr-rate").textContent = "--";
@@ -317,18 +279,14 @@ function clearDashboard() {
 ========================================= */
 
 function activatePanel(panels, nextIndex) {
-
-    // Hide previous panel.
     panels[currentPanel].classList.remove("active");
 
     currentPanel = nextIndex;
 
     const nextPanel = panels[currentPanel];
 
-    // Show next panel.
     nextPanel.classList.add("active");
 
-    // Replay heading animation.
     restartHeadingAnimation(nextPanel);
 }
 
@@ -339,28 +297,21 @@ function activatePanel(panels, nextIndex) {
 ========================================= */
 
 function initializeRotation() {
-
     const panels = document.querySelectorAll(".panel");
 
     if (panels.length === 0) {
         return;
     }
 
-    // Prepare all headings once.
     panels.forEach(panel => {
-
         prepareHeadingAnimation(panel);
-
         panel.classList.remove("active");
-
     });
 
     currentPanel = 0;
 
-    // Activate first panel.
     panels[currentPanel].classList.add("active");
 
-    // Play first heading animation.
     restartHeadingAnimation(panels[currentPanel]);
 
     if (rotationTimer !== null) {
@@ -368,7 +319,6 @@ function initializeRotation() {
     }
 
     rotationTimer = setInterval(() => {
-
         let nextIndex = currentPanel + 1;
 
         if (nextIndex >= panels.length) {
@@ -382,13 +332,40 @@ function initializeRotation() {
 
 
 /* =========================================
+   INTRO IMAGE
+   SHOW FOR 3 SECONDS
+========================================= */
+
+function startIntroScreen() {
+    const introScreen = byId("intro-screen");
+
+    if (!introScreen) {
+        initializeRotation();
+        return;
+    }
+
+    // Display the intro image first.
+    introScreen.classList.add("active");
+
+    // Hide the image after 3 seconds.
+    setTimeout(() => {
+        introScreen.classList.remove("active");
+
+        // Start KPI panel rotation.
+        initializeRotation();
+
+        console.log("Intro image finished. Dashboard started.");
+
+    }, INTRO_DURATION_MS);
+}
+
+
+/* =========================================
    FETCH DATA FROM FLASK API
 ========================================= */
 
 async function loadDashboard() {
-
     try {
-
         const response = await fetch(
             "/api/products?_=" + Date.now(),
             {
@@ -404,11 +381,9 @@ async function loadDashboard() {
         );
 
         if (!response.ok) {
-
             throw new Error(
                 "Flask API returned HTTP " + response.status
             );
-
         }
 
         const data = await response.json();
@@ -416,11 +391,7 @@ async function loadDashboard() {
         updateDashboard(data);
 
     } catch (error) {
-
-        console.error(
-            "Dashboard loading error:",
-            error
-        );
+        console.error("Dashboard loading error:", error);
 
         clearDashboard();
     }
@@ -432,11 +403,10 @@ async function loadDashboard() {
 ========================================= */
 
 function initializeDashboard() {
-
-    initializeRotation();
-
+    // Load KPI data while the intro image is displayed.
     loadDashboard();
 
+    // Refresh KPI data every 60 seconds.
     if (refreshTimer !== null) {
         clearInterval(refreshTimer);
     }
@@ -445,6 +415,9 @@ function initializeDashboard() {
         loadDashboard,
         REFRESH_INTERVAL_MS
     );
+
+    // Show image for 3 seconds, then start KPI rotation.
+    startIntroScreen();
 }
 
 
@@ -453,15 +426,11 @@ function initializeDashboard() {
 ========================================= */
 
 if (document.readyState === "loading") {
-
     document.addEventListener(
         "DOMContentLoaded",
         initializeDashboard,
         { once: true }
     );
-
 } else {
-
     initializeDashboard();
-
 }

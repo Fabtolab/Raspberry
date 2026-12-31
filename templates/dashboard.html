@@ -13,62 +13,55 @@
     <title>Fab.to.Lab | Inventory Monitoring System</title>
 
     <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}?v=20261230-16">
+          href="{{ url_for('static', filename='css/style.css') }}?v=20261231-01">
 </head>
 
 <body>
 
     <main class="dashboard">
 
+        <!-- INTRO IMAGE - DISPLAY FOR 3 SECONDS -->
+        <section class="intro-screen" id="intro-screen">
+            <img
+                src="{{ url_for('static', filename='images/fabtolab-intro.jpg') }}"
+                alt="Fab.to.Lab"
+            >
+        </section>
+
         <!-- NEGATIVES -->
-
         <section class="panel active">
-
             <h2>NEGATIVES</h2>
 
             <div class="kpi-row">
-
                 <div class="kpi-value" id="negative-stock-count">--</div>
 
                 <div class="kpi-percentage"
                      id="negative-stock-percentage">(--%)</div>
-
             </div>
-
         </section>
 
-
         <!-- 0's TO BUY -->
-
         <section class="panel zero-panel">
-
             <h2>0's TO BUY</h2>
 
             <div class="kpi-row">
-
                 <div class="kpi-value" id="zero-to-buy-count">--</div>
 
                 <div class="kpi-percentage"
                      id="zero-to-buy-percentage">(--%)</div>
-
             </div>
-
         </section>
 
-
         <!-- TODAY'S USD RATE -->
-
         <section class="panel">
-
             <h2 class="usd-heading">TODAY'S USD RATE</h2>
 
             <div class="kpi-value" id="usd-inr-rate">--</div>
-
         </section>
 
     </main>
 
-    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=20261230-16"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}?v=20261231-01"></script>
 
 </body>
 </html>
