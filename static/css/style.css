@@ -400,3 +400,49 @@ body {
         animation: none;
     }
 }
+/* =========================================
+   3D TEXT EFFECT
+========================================= */
+
+/* BLACK 3D HEADINGS */
+
+.panel h2 {
+    color: #000000;
+    -webkit-text-stroke: 1px #000000;
+
+    text-shadow:
+        1px 1px 0 #333333,
+        2px 2px 0 #292929,
+        3px 3px 0 #202020,
+        4px 4px 0 #171717,
+        5px 5px 0 #111111,
+        6px 6px 2px rgba(0, 0, 0, 0.25);
+}
+
+/* RED 3D KPI NUMBERS */
+
+.kpi-value {
+    color: #ff0000 !important;
+    -webkit-text-fill-color: #ff0000;
+
+    text-shadow:
+        1px 1px 0 #cc0000,
+        2px 2px 0 #bd0000,
+        3px 3px 0 #aa0000,
+        4px 4px 0 #990000,
+        5px 5px 0 #880000,
+        6px 6px 2px rgba(100, 0, 0, 0.25);
+}
+
+/* RED 3D PERCENTAGE */
+
+.kpi-percentage {
+    color: #ff0000 !important;
+    -webkit-text-fill-color: #ff0000;
+
+    text-shadow:
+        1px 1px 0 #cc0000,
+        2px 2px 0 #aa0000,
+        3px 3px 0 #880000,
+        4px 4px 2px rgba(100, 0, 0, 0.2);
+}
