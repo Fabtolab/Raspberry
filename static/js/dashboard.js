@@ -1,11 +1,15 @@
 
 /* =========================================
    FAB.TO.LAB KPI MONITORING SYSTEM
-   SMOOTH FADE DASHBOARD ROTATION
+   LOW-END DISPLAY OPTIMIZED
+   LETTER-BY-LETTER HEADING ANIMATION
+   SMOOTH DASHBOARD ROTATION
 ========================================= */
 
 const REFRESH_INTERVAL_MS = 60000;
 const SLIDE_INTERVAL_MS = 5000;
+
+const LETTER_DELAY_MS = 45;
 
 let currentPanel = 0;
 let rotationTimer = null;
@@ -45,6 +49,80 @@ function formatDecimal(value) {
     return number(value).toLocaleString("en-IN", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
+    });
+}
+
+
+/* =========================================
+   LETTER-BY-LETTER HEADING ANIMATION
+========================================= */
+
+function prepareHeadingAnimation(panel) {
+
+    const heading = panel.querySelector("h2");
+
+    if (!heading || heading.dataset.animationReady === "true") {
+        return;
+    }
+
+    const headingText = heading.textContent.trim();
+
+    heading.textContent = "";
+
+    const fragment = document.createDocumentFragment();
+
+    [...headingText].forEach((character, index) => {
+
+        const letter = document.createElement("span");
+
+        letter.className = "letter";
+
+        letter.textContent =
+            character === " " ? "\u00A0" : character;
+
+        letter.style.setProperty(
+            "--letter-delay",
+            (index * LETTER_DELAY_MS) + "ms"
+        );
+
+        fragment.appendChild(letter);
+
+    });
+
+    heading.appendChild(fragment);
+
+    heading.dataset.animationReady = "true";
+}
+
+
+/* =========================================
+   RESTART HEADING ANIMATION
+   ONLY WHEN PANEL BECOMES ACTIVE
+========================================= */
+
+function restartHeadingAnimation(panel) {
+
+    const heading = panel.querySelector("h2");
+
+    if (!heading) {
+        return;
+    }
+
+    const letters = heading.querySelectorAll(".letter");
+
+    letters.forEach(letter => {
+
+        letter.style.animation = "none";
+
+    });
+
+    // Restart animation once per heading.
+    void heading.offsetWidth;
+
+    letters.forEach(letter => {
+
+        letter.style.animation = "";
+
     });
 }
 
@@ -235,7 +313,28 @@ function clearDashboard() {
 
 
 /* =========================================
-   SMOOTH FADE PANEL ROTATION
+   ACTIVATE DASHBOARD PANEL
+========================================= */
+
+function activatePanel(panels, nextIndex) {
+
+    // Hide previous panel.
+    panels[currentPanel].classList.remove("active");
+
+    currentPanel = nextIndex;
+
+    const nextPanel = panels[currentPanel];
+
+    // Show next panel.
+    nextPanel.classList.add("active");
+
+    // Replay heading animation.
+    restartHeadingAnimation(nextPanel);
+}
+
+
+/* =========================================
+   DASHBOARD ROTATION
    EVERY 5 SECONDS
 ========================================= */
 
@@ -247,16 +346,22 @@ function initializeRotation() {
         return;
     }
 
-    panels.forEach((panel, index) => {
+    // Prepare all headings once.
+    panels.forEach(panel => {
 
-        panel.classList.toggle(
-            "active",
-            index === 0
-        );
+        prepareHeadingAnimation(panel);
+
+        panel.classList.remove("active");
 
     });
 
     currentPanel = 0;
+
+    // Activate first panel.
+    panels[currentPanel].classList.add("active");
+
+    // Play first heading animation.
+    restartHeadingAnimation(panels[currentPanel]);
 
     if (rotationTimer !== null) {
         clearInterval(rotationTimer);
@@ -264,15 +369,13 @@ function initializeRotation() {
 
     rotationTimer = setInterval(() => {
 
-        panels[currentPanel].classList.remove("active");
+        let nextIndex = currentPanel + 1;
 
-        currentPanel++;
-
-        if (currentPanel >= panels.length) {
-            currentPanel = 0;
+        if (nextIndex >= panels.length) {
+            nextIndex = 0;
         }
 
-        panels[currentPanel].classList.add("active");
+        activatePanel(panels, nextIndex);
 
     }, SLIDE_INTERVAL_MS);
 }
@@ -353,7 +456,8 @@ if (document.readyState === "loading") {
 
     document.addEventListener(
         "DOMContentLoaded",
-        initializeDashboard
+        initializeDashboard,
+        { once: true }
     );
 
 } else {

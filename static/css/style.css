@@ -1,12 +1,10 @@
 
 /* =========================================
    FAB.TO.LAB RASPBERRY PI KPI DISPLAY
-   SIMPLE PANEL ROTATION
+   LIGHTWEIGHT LETTER-BY-LETTER HEADING
+   LOW-END DISPLAY OPTIMIZED
    3D TEXT EFFECT
    EXTRA LARGE KPI NUMBERS
-   REDUCED 0's TO BUY HEADING SIZE
-   LARGE PERCENTAGE TEXT
-   INCREASED 0's TO BUY SPACING
 ========================================= */
 
 * {
@@ -59,6 +57,7 @@ body {
     background: #ffffff;
     border: 4px solid #ff2020;
     border-radius: 10px;
+
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
@@ -123,7 +122,7 @@ body {
 }
 
 /* =========================================
-   0's TO BUY HEADING - REDUCED SIZE
+   0's TO BUY HEADING
 ========================================= */
 
 .zero-panel h2 {
@@ -132,6 +131,32 @@ body {
     letter-spacing: 5px;
     line-height: 1.05;
     margin-bottom: 15px;
+}
+
+/* =========================================
+   LETTER ANIMATION
+   CSS ONLY - LOW CPU USAGE
+========================================= */
+
+.panel h2 .letter {
+    display: inline-block;
+    opacity: 0;
+    animation: letterReveal 0.25s ease-out forwards;
+    animation-delay: var(--letter-delay, 0s);
+}
+
+/* Simple opacity and horizontal movement */
+
+@keyframes letterReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 /* =========================================
@@ -277,7 +302,6 @@ body {
 ========================================= */
 
 @keyframes numberPulse {
-
     0% {
         transform: scale(1);
     }
@@ -444,6 +468,12 @@ body {
 
     .panel {
         transition: none;
+    }
+
+    .panel h2 .letter {
+        animation: none;
+        opacity: 1;
+        transform: none;
     }
 
     .kpi-value {
